@@ -253,13 +253,13 @@ commands:
     description: ワークフロー進捗ビューを開き、実行中および完了したワークフローの監視・一時停止・再開・保存を行う
 skills:
   - name: artifact-capabilities
-    description: "公開した Artifact が使えるランタイム機能のリファレンスを読み込む。コネクタの呼び出しやファイルダウンロードの提供などが対象で、自分のアカウントで使える機能もわかる。Artifacts が使えることが必要"
+    description: "公開した Artifact が使えるランタイム機能のリファレンスを読み込む。コネクタの呼び出しやファイルダウンロードの提供などが対象で、自分のアカウントで使える機能もわかる。Artifacts が使える一部のセッションで提供されるため、/ メニューで有無を確認する"
   - name: artifact-components
     description: 再利用可能なコンポーネントを Artifact に埋め込む
   - name: artifact-design
     description: Artifacts のデザインガイダンスと基礎知識
   - name: artifact-diagramming
-    description: "Artifacts 内で Claude が従う図表作成ガイダンスを読み込む。図が役立つ場面、何を描くか、ライト・ダークどちらのテーマでも読みやすいインライン SVG の書き方を扱う。Claude Code v2.1.221 以降が必要"
+    description: "Artifacts 内で Claude が従う図表作成ガイダンスを読み込む。図が役立つ場面、何を描くか、ライト・ダークどちらのテーマでも読みやすいインライン SVG の書き方を扱う。Artifacts が使える一部のセッションで提供されるため、/ メニューで有無を確認する。Claude Code v2.1.221 以降が必要"
   - name: artifact-pr-review
     description: テンプレートから PR レビュー用のブリーフィング Artifact を公開する
   - name: batch

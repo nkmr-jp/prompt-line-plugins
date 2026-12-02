@@ -253,13 +253,13 @@ commands:
     description: Open the workflow progress view to watch, pause, resume, or save running and completed workflows
 skills:
   - name: artifact-capabilities
-    description: "Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Requires artifacts"
+    description: "Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Offered in some sessions that have artifacts, so check the / menu for it"
   - name: artifact-components
     description: Embed reusable components in an Artifact
   - name: artifact-design
     description: Design guidance and fundamentals for Artifacts
   - name: artifact-diagramming
-    description: "Load diagramming guidance for Claude to follow in artifacts: when a diagram helps, what to draw, and how to write inline SVG that stays legible in light and dark themes. Requires Claude Code v2.1.221 or later"
+    description: "Load diagramming guidance for Claude to follow in artifacts: when a diagram helps, what to draw, and how to write inline SVG that stays legible in light and dark themes. Offered in some sessions that have artifacts, so check the / menu for it. Requires Claude Code v2.1.221 or later"
   - name: artifact-pr-review
     description: Publish a PR review briefing Artifact from a template
   - name: batch
