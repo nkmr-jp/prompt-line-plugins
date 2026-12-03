@@ -7,6 +7,8 @@ references:
   - https://code.claude.com/docs/en/sub-agents#built-in-subagents
 
 commands:
+  - name: access
+    description: Open a read-only list of the verification programs your account is in, such as the Cyber Verification Program. Requires a Claude subscription and Claude Code v2.1.334 or later
   - name: add-dir
     description: Add a working directory for file access during the current session. Typing a partial path shows matching directory suggestions; press Tab to accept one. Most .claude/ configuration is not discovered from the added directory. Most network paths, such as UNC shares, cannot be added. A successful add runs your DirectoryAdded hooks. Can also be run while Claude is responding; you confirm the directory right away and Claude's next tool call in the same turn can access it, which requires v2.1.234 or later
     argument-hint: "<path>"
@@ -73,7 +75,7 @@ commands:
   - name: design-revoke
     description: Revoke Claude agent access to your Design projects
   - name: desktop
-    description: "Continue the current session in the Claude Code Desktop app. Requires macOS or x64 Windows and a Claude subscription. Alias: /app"
+    description: "Continue the current session in the Claude Code Desktop app. Requires macOS, x64 Windows, or a Linux desktop (Linux requires v2.1.335 or later) and a Claude subscription. Alias: /app"
   - name: diff
     description: Open an interactive diff viewer showing uncommitted changes and per-turn diffs. Use left/right arrows to switch between the current git diff and individual Claude turns, and up/down to browse files. Press Enter to open the selected file's diff and Esc to return to the file list. Diffs come from raw git blob content, so diff drivers and textconv filters do not apply. The open viewer refreshes automatically when the repository's git state changes outside the session. In fullscreen mode, /diff also toggles a diff panel that opens beside the conversation and shows your uncommitted changes as Claude edits, which requires v2.1.260 or later
   - name: effort
@@ -91,7 +93,7 @@ commands:
     description: "Send product feedback about Claude Code. Opens the same dialog as /bug, with the same consent step, sending rules, and mid-turn behavior. In sessions where Claude drafts feedback for you, running /feedback with no argument opens the drafts queue instead, where you review, edit, send, or discard the drafts Claude queued; the queue also offers writing a new report in the dialog. With an argument, and for /bug always, the dialog opens directly. Turn the drafts off with the feedbackDrafts setting"
     argument-hint: "[report]"
   - name: focus
-    description: Toggle the focus view that shows only your last prompt, a one-line tool-call summary with edit diffstats, and the final response. The summary also counts the subagents launched in the turn and collapses completed background-task notifications into a single count. The selection persists across sessions and can be overridden with the viewMode setting. Only available in fullscreen rendering. From a Remote Control client, /focus [on|off] turns the focus view on or off for the current session only, without changing your saved selection (v2.1.281 or later). The VS Code extension offers its own Focus view as a command-menu toggle, stored as an extension setting and independent of viewMode
+    description: Toggle the focus view, which shows only your last prompt, a one-line tool-call summary with edit diffstats, and the final response. In the terminal, /focus requires fullscreen rendering and stays in effect across sessions; set viewMode in settings to override it. From a Remote Control client, /focus lasts for the current session only and requires Claude Code v2.1.281 or later
   - name: fork
     description: "Copy the current conversation into a new background session and keep working here; the two sessions are independent from that point on. Pass a prompt and the copy starts on it immediately; without one it waits in agent view. Except when the copy edits in place, Claude Code instructs it to create a worktree of its own before making code changes; the isolation instruction requires v2.1.221 or later. To hand a side task to a subagent whose result returns to this conversation, use /subtask; to switch into a copy yourself, use /branch. When agent view is turned off, /fork starts a forked subagent instead"
     argument-hint: "[prompt]"
@@ -129,8 +131,8 @@ commands:
   - name: loops
     description: "List, create, and delete loops"
   - name: mcp
-    description: "Manage MCP server connections and OAuth authentication. Run with no argument for the interactive list, `reconnect`, `enable`, or `disable` with a server name or `all` to change connection state without opening it; `reconnect all` retries every server that failed or needs authentication. In -p mode, running it with no argument prints a text summary of server status instead of opening the list. The tool list shows more tools at once, scrolls with the page keys and mouse, and marks tools your organization blocked with a warning icon (v2.1.283 or later)"
-    argument-hint: "[reconnect (<server>|all)|enable|disable [<server>|all]]"
+    description: "Manage MCP server connections and OAuth authentication. Run with no argument for the interactive list, `reconnect`, `enable`, or `disable` with a server name or `all` to change connection state without opening it; `reconnect all` retries every server that failed or needs authentication. In the terminal, `enable` or `disable` with no server name opens the MCP screen (v2.1.335 or later). In -p mode, /mcp with no argument prints a text summary of server status. The tool list shows more tools at once, scrolls with the page keys and mouse, and marks tools your organization blocked with a warning icon (v2.1.283 or later)"
+    argument-hint: "[(reconnect|enable|disable) (<server>|all)]"
   - name: memory
     description: Edit CLAUDE.md memory files, enable or disable auto-memory, and view auto-memory entries
   - name: mobile
@@ -253,21 +255,21 @@ commands:
     description: Open the workflow progress view to watch, pause, resume, or save running and completed workflows
 skills:
   - name: artifact-capabilities
-    description: "Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Offered in some sessions that have artifacts, so check the / menu for it"
+    description: "Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Offered in some sessions that have artifacts"
   - name: artifact-components
     description: Embed reusable components in an Artifact
   - name: artifact-design
     description: Design guidance and fundamentals for Artifacts
   - name: artifact-diagramming
-    description: "Load diagramming guidance for Claude to follow in artifacts: when a diagram helps, what to draw, and how to write inline SVG that stays legible in light and dark themes. Offered in some sessions that have artifacts, so check the / menu for it. Requires Claude Code v2.1.221 or later"
+    description: "Load diagramming guidance for Claude to follow in artifacts: when a diagram helps, what to draw, and how to write inline SVG that stays legible in light and dark themes. Offered in some sessions that have artifacts. Requires Claude Code v2.1.221 or later"
   - name: artifact-pr-review
     description: Publish a PR review briefing Artifact from a template
   - name: batch
     description: "Research and plan a large-scale change, then execute it in parallel across 5–30 isolated worktree agents that each run tests and publish their change. Requires a git repository, or a WorktreeCreate hook that provides the agent worktrees (v2.1.281 or later)."
     argument-hint: "<instruction>"
   - name: claude-api
-    description: "Load Claude API reference material for your project's language (Python, TypeScript, Java, Go, Ruby, C#, PHP, or cURL) and Managed Agents reference. Covers tool use, streaming, batches, structured outputs, and common pitfalls. Subcommands: `migrate` upgrades existing Claude API code to a newer model, `upgrade` moves your project's Anthropic SDK dependency across a major version (currently the Python `anthropic` package from 0.x to 1.x), `api-version` updates your Claude API code for a newer API version and then switches your requests to that version, `managed-agents-onboard` walks through creating a Managed Agent (from v2.1.290 it also accepts a page URL, setting up the Managed Agents pattern that page describes as `ant apply` files, or a Console quickstart name such as `deep-researcher`, building that template with the `ant` CLI), `prompt-audit` flags instructions written for older models in your prompts, skills, and tool descriptions and proposes fixes as a diff, and `cost-optimize` profiles an existing project's Claude API spend and works through cost levers (caching, token hygiene, batch, effort, model choice) one measured change at a time, `latency-optimize` finds where your Claude API code makes people wait and tries faster settings against your eval, `build-eval` builds an eval set for your Claude-powered app, `hillclimb` iteratively improves the app against an existing eval, and `preserved-thinking-migration` finds the edits your integration makes to earlier turns, its system prompt, or its tool list that invalidate preserved thinking blocks, measures how much reasoning each one drops, and proposes fixes one at a time, re-measuring after each change. `managed-agents-secure` compares a Managed Agents agent's settings with Anthropic's published security guide, without changing anything. Also covers the Admin API (organization members, invites, workspaces, API keys, rate limit reports, workload identity federation, CMEK). `prompt-audit` requires v2.1.221 or later, `upgrade` requires v2.1.236 or later, `cost-optimize` requires v2.1.247 or later, `build-eval` and `hillclimb` require v2.1.259 or later, `preserved-thinking-migration` requires v2.1.282 or later, `managed-agents-secure` requires v2.1.304 or later, `api-version` requires v2.1.307 or later, and `latency-optimize` requires v2.1.319 or later. Also activates automatically when your code imports `anthropic` or `@anthropic-ai/sdk`."
-    argument-hint: "[migrate|upgrade|api-version|managed-agents-onboard|managed-agents-secure|prompt-audit|cost-optimize|latency-optimize|build-eval|hillclimb|preserved-thinking-migration]"
+    description: "Load Claude API reference material for your project's language (Python, TypeScript, Java, Go, Ruby, C#, PHP, or cURL) and Managed Agents reference. Covers tool use, streaming, batches, structured outputs, and common pitfalls. Subcommands: `migrate` upgrades existing Claude API code to a newer model, `upgrade` moves your project's Anthropic SDK dependency across a major version (currently the Python `anthropic` package from 0.x to 1.x), `api-version` updates your Claude API code for a newer API version and then switches your requests to that version, `managed-agents-onboard` walks through creating a Managed Agent (from v2.1.290 it also accepts a page URL, setting up the Managed Agents pattern that page describes as `ant apply` files, or a Console quickstart name such as `deep-researcher`, building that template with the `ant` CLI), `prompt-audit` flags instructions written for older models in your prompts, skills, and tool descriptions and proposes fixes as a diff, and `cost-optimize` profiles an existing project's Claude API spend and works through cost levers (caching, token hygiene, batch, effort, model choice) one measured change at a time, `latency-optimize` finds where your Claude API code makes people wait and tries faster settings against your eval, `build-eval` builds an eval set for your Claude-powered app, `hillclimb` iteratively improves the app against an existing eval, and `preserved-thinking-migration` finds the edits your integration makes to earlier turns, its system prompt, or its tool list that invalidate preserved thinking blocks, measures how much reasoning each one drops, and proposes fixes one at a time, re-measuring after each change. `managed-agents-secure` compares a Managed Agents agent's settings with Anthropic's published security guide, without changing anything. `harness-audit` finds agent harness code written for older models (loop limits, sub-agents, context management, injected reminders, session-start code) and proposes fixes as a diff. Also covers the Admin API (organization members, invites, workspaces, API keys, rate limit reports, workload identity federation, CMEK). `prompt-audit` requires v2.1.221 or later, `upgrade` requires v2.1.236 or later, `cost-optimize` requires v2.1.247 or later, `build-eval` and `hillclimb` require v2.1.259 or later, `preserved-thinking-migration` requires v2.1.282 or later, `managed-agents-secure` requires v2.1.304 or later, `api-version` requires v2.1.307 or later, `latency-optimize` requires v2.1.319 or later, and `harness-audit` requires v2.1.335 or later. Also activates automatically when your code imports `anthropic` or `@anthropic-ai/sdk`."
+    argument-hint: "[migrate|upgrade|api-version|managed-agents-onboard|managed-agents-secure|prompt-audit|cost-optimize|latency-optimize|build-eval|hillclimb|preserved-thinking-migration|harness-audit]"
   - name: claude-approvals
     description: "Edit, explain, or tune a Claude Approvals policy file or classifier. Requires Claude Code v2.1.331 or later and feature-flag fetching"
     argument-hint: "[what to change or explain]"
@@ -349,7 +351,7 @@ skills:
     description: Workshop a document through decisions presented as an Artifact
 agents:
   - name: Explore
-    description: A fast, read-only agent optimized for searching and analyzing codebases.
+    description: A fast agent optimized for searching and analyzing codebases. Includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit.
   - name: Plan
     description: A research agent used during plan mode to gather context before presenting a plan.
   - name: claude
