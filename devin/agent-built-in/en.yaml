@@ -107,8 +107,8 @@ commands:
   - name: mcp
     description: List configured MCP servers and their status
   - name: mode
-    description: Show or switch the current mode (autonomous is available in sandbox sessions)
-    argument-hint: "[normal|accept-edits|smart|plan|bypass]"
+    description: Show or switch the current mode (autonomous is available in sandbox sessions). Pass a prompt after the mode to run it in that mode
+    argument-hint: "[normal|accept-edits|smart|plan|bypass] [prompt]"
   - name: model
     description: Show or change the current model. Accepts fuzzy names (family slug, alias, or partial name)
     argument-hint: "[name]"

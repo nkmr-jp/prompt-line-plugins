@@ -107,8 +107,8 @@ commands:
   - name: mcp
     description: 設定済みのMCPサーバーとそのステータスを一覧表示する
   - name: mode
-    description: 現在のモードを表示または切り替える（autonomousはsandboxセッションで利用可能）
-    argument-hint: "[normal|accept-edits|smart|plan|bypass]"
+    description: 現在のモードを表示または切り替える（autonomousはsandboxセッションで利用可能）。モードの後にプロンプトを指定すると、そのモードで実行する
+    argument-hint: "[normal|accept-edits|smart|plan|bypass] [prompt]"
   - name: model
     description: 現在のモデルを表示または変更する。あいまいな名前（ファミリースラッグ・エイリアス・部分名）を受け付ける
     argument-hint: "[name]"
