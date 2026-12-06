@@ -13,6 +13,12 @@ commands:
     argument-hint: "<path>"
   - name: agents
     description: "List available custom agents and select an agent for the session. Subagent rows show each subagent's model next to its name (hidden on narrow terminals); press Enter on a subagent to view details, including its full model and effort (1.5.3 or later)"
+  - name: agy-customizations
+    description: "Load the customization reference so the agent can create, fix, or explain rules, skills, plugins, hooks, and MCP servers"
+    argument-hint: "[request]"
+  - name: antigravity-guide
+    description: "Ask how to use or configure Antigravity and get an answer from the official documentation"
+    argument-hint: "[question]"
   - name: artifact
     description: "Browse, view, or review generated artifacts and walkthroughs. Alias: /artifacts"
   - name: btw

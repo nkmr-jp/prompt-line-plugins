@@ -162,6 +162,8 @@ commands:
     description: インタラクティブなレッスンとアニメーションデモでClaude Codeの機能を発見する
   - name: privacy-settings
     description: プライバシー設定を表示・更新する。claude.ai 上の設定へのリンクを取得することもできる。Pro・Max・Ultraプランのサブスクライバーのみ利用可能
+  - name: project
+    description: このセッションの使用量レポートに使う claude.ai プロジェクトを設定する
   - name: radio
     description: Claude FMのlo-fiラジオをブラウザで開く。ブラウザが使えない場合はストリームURLを表示する
   - name: rate-limit-options
@@ -244,6 +246,8 @@ commands:
     description: "セッションコスト、プラン使用制限、アクティビティ統計を表示する。Pro・Max・Ultra・Team・Enterpriseの各プランでは、スキル・サブエージェント・プラグイン・MCPサーバー・ループ別の使用量内訳も表示する。ループの内訳ではループごとの実行回数・合計トークン・1回あたりのトークン・最終実行を確認できる（v2.1.243 以降）。/cost ではプロンプトキャッシュミスの推定原因（ツール定義の変更、thinking モードや thinking 表示の変更、キャッシュ TTL 超過など）も表示される（v2.1.260 以降。thinking 関連の原因表示は v2.1.280 以降）。max effort、ワークフロー、常時読み込まれるコンテキスト、大きなツール結果についての警告も表示する（v2.1.299 以降）。各警告は発生源を示す1行の修正案になっており、f で修正を適用できる。同じ修正案は VS Code と /doctor にも表示される（v2.1.305 以降）。利用額を管理する Claude apps gateway を経由している場合は、ゲートウェイ経由の利用額も表示する。利用上限が未設定なら今日・今週・今月の利用額も確認できる（v2.1.319 以降）。エイリアス: /cost, /stats"
   - name: usage-credits
     description: "レート制限に達した際に使用量クレジットを設定する、または管理者にリクエストする。ブラウザで使用量クレジットの請求設定を開くが、請求権限を持たない Team・Enterprise メンバーは CLI から管理者へリクエストを送信する。SSH 経由などブラウザを開けない場合は URL を表示する（v2.1.205 以降）。/extra-usage からリネームされた"
+  - name: use-case
+    description: リクエストに該当するライフサイエンス分野のユースケースを選ぶ
   - name: version
     description: このセッションが実行中のバージョンを表示する。autoupdate がダウンロード済みのバージョンとは異なる場合がある
   - name: voice
@@ -253,6 +257,8 @@ commands:
     description: ローカルのgh CLI認証情報を使用して、クラウドセッション用にGitHubアカウントを接続する。GitHub未接続の場合は /schedule が自動的に接続を促す
   - name: workflows
     description: ワークフロー進捗ビューを開き、実行中および完了したワークフローの監視・一時停止・再開・保存を行う
+  - name: x-memory-held
+    description: "公開された Artifact ページに付与できるランタイム機能。静的 HTML だけでは実現できない動作（ライブデータや接続済みデータの読み込み、閲覧者が行った操作の保持、閲覧者間で共有される状態の維持、閲覧者の識別、Claude への質問、閲覧者が追加するファイルの保存、閲覧者への保存用ファイルの提供、カメラ・マイク・位置情報・画面・デバイスモーションの利用など）が対象。このユーザーの現在の機能一覧と型付きの呼び出し定義を返す。こうした動作が Artifact をより役立てる場合は、ページを書く前に必ず読み込む"
 skills:
   - name: artifact-capabilities
     description: "公開した Artifact が使えるランタイム機能のリファレンスを読み込む。コネクタの呼び出しやファイルダウンロードの提供などが対象で、自分のアカウントで使える機能もわかる。Artifacts が使える一部のセッションで提供される"

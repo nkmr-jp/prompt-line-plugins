@@ -13,6 +13,12 @@ commands:
     argument-hint: "<path>"
   - name: agents
     description: 利用可能なカスタムエージェントの一覧を表示し、セッションで使用するエージェントを選択。サブエージェントの行には名前の横にモデルが表示され（狭いターミナルでは非表示）、サブエージェントで Enter を押すとモデルと effort を含む詳細を表示できる（1.5.3 以降）
+  - name: agy-customizations
+    description: "エージェントがルール・スキル・プラグイン・フック・MCP サーバーの作成・修正・説明を行えるよう、カスタマイズのリファレンスを読み込む"
+    argument-hint: "[request]"
+  - name: antigravity-guide
+    description: "Antigravity の使い方や設定について質問し、公式ドキュメントに基づく回答を得る"
+    argument-hint: "[question]"
   - name: artifact
     description: "生成された成果物（アーティファクト）やウォークスルーを閲覧・確認。エイリアス: /artifacts"
   - name: btw
