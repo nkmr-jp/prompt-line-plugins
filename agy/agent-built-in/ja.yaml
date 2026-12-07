@@ -13,6 +13,12 @@ commands:
     argument-hint: "<path>"
   - name: agents
     description: 利用可能なカスタムエージェントの一覧を表示し、セッションで使用するエージェントを選択。サブエージェントの行には名前の横にモデルが表示され（狭いターミナルでは非表示）、サブエージェントで Enter を押すとモデルと effort を含む詳細を表示できる（1.5.3 以降）
+  - name: agy-customizations
+    description: "ルール、スキル、プラグイン、フック、MCP サーバーを作成・修正・説明できるよう、カスタマイズのリファレンスを読み込む"
+    argument-hint: "[request]"
+  - name: antigravity-guide
+    description: "Antigravity の使い方や設定を質問すると、公式ドキュメントに基づいて回答する"
+    argument-hint: "[question]"
   - name: artifact
     description: "生成された成果物（アーティファクト）やウォークスルーを閲覧・確認。エイリアス: /artifacts"
   - name: btw
@@ -80,6 +86,9 @@ commands:
     argument-hint: "[conversation-id]"
   - name: rewind
     description: "会話を前のターンまたはチェックポイントに巻き戻す。エイリアス: /undo"
+  - name: run-workflow
+    description: "複数のエージェントを統率する短い Python スクリプトをエージェントに書かせる（Dynamic Workflows）"
+    argument-hint: "<task>"
   - name: skills
     description: 有効なアンビエント、グローバル、ワークスペーススキルの一覧を表示。--remote-agent セッションでは /plugin で接続したクラウドプラグインのスキルが Remote agent skills の下にプラグインごとにまとめて表示され、/skills reload で再表示できる（1.5.2 以降）
   - name: statusline

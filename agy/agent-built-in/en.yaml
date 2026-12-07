@@ -13,6 +13,12 @@ commands:
     argument-hint: "<path>"
   - name: agents
     description: "List available custom agents and select an agent for the session. Subagent rows show each subagent's model next to its name (hidden on narrow terminals); press Enter on a subagent to view details, including its full model and effort (1.5.3 or later)"
+  - name: agy-customizations
+    description: "Load the customization reference so the agent can create, fix, or explain rules, skills, plugins, hooks, and MCP servers"
+    argument-hint: "[request]"
+  - name: antigravity-guide
+    description: "Ask how to use or configure Antigravity and get an answer from the official documentation"
+    argument-hint: "[question]"
   - name: artifact
     description: "Browse, view, or review generated artifacts and walkthroughs. Alias: /artifacts"
   - name: btw
@@ -80,6 +86,9 @@ commands:
     argument-hint: "[conversation-id]"
   - name: rewind
     description: "Rewind the conversation to a previous turn or checkpoint. Alias: /undo"
+  - name: run-workflow
+    description: "Have the agent write a short Python script that orchestrates many agents (Dynamic Workflows)"
+    argument-hint: "<task>"
   - name: skills
     description: "List and manage active ambient, global, and workspace skills. In --remote-agent sessions, skills from cloud plugins connected with /plugin are listed grouped by plugin under Remote agent skills, and /skills reload lists them again (1.5.2 or later)"
   - name: statusline

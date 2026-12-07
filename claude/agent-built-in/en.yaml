@@ -7,6 +7,8 @@ references:
   - https://code.claude.com/docs/en/sub-agents#built-in-subagents
 
 commands:
+  - name: access
+    description: "Open a read-only list of the verification programs your account is in"
   - name: add-dir
     description: Add a working directory for file access during the current session. Typing a partial path shows matching directory suggestions; press Tab to accept one. Most .claude/ configuration is not discovered from the added directory. Most network paths, such as UNC shares, cannot be added. A successful add runs your DirectoryAdded hooks. Can also be run while Claude is responding; you confirm the directory right away and Claude's next tool call in the same turn can access it, which requires v2.1.234 or later
     argument-hint: "<path>"
@@ -160,6 +162,8 @@ commands:
     description: Discover Claude Code features through quick interactive lessons with animated demos
   - name: privacy-settings
     description: View and update your privacy settings. Only available for Pro, Max, and Ultra plan subscribers
+  - name: project
+    description: "Set the claude.ai Project for this session's usage reports"
   - name: radio
     description: Open Claude FM lo-fi radio in your browser. Prints the stream URL when no browser is available
   - name: rate-limit-options
@@ -242,6 +246,8 @@ commands:
     description: "Show session cost, plan usage limits, and activity stats. On Pro, Max, Ultra, Team, and Enterprise plans, includes a breakdown of usage by skill, subagent, plugin, MCP server, and loop; the Loops breakdown shows per-loop run count, total tokens, tokens per run, and last run, and requires v2.1.243 or later. /cost also shows a likely cause for prompt-cache misses, such as changed tool definitions, thinking mode or thinking display changes, or idling past the cache TTL, and requires v2.1.260 or later; naming thinking changes requires v2.1.280 or later. Also warns about max effort, workflows, always-on context, and large tool results (v2.1.299 or later); each warning is a one-line fix that names its source, and pressing f applies the fixes, which also appear in VS Code and /doctor (v2.1.305 or later). Behind a Claude apps gateway that tracks spend, also shows your spend through the gateway, including spend for today, this week, and this month when no spend limit is set (v2.1.319 or later). Aliases: /cost, /stats"
   - name: usage-credits
     description: "Configure usage credits, or request them from your admin, when you hit a limit. Opens your usage-credits billing settings in the browser; Team and Enterprise members without billing access instead send a usage-credits request to their admin from the CLI. When no browser can open the page, for example over SSH, the URL is printed instead (requires v2.1.205 or later). Renamed from /extra-usage"
+  - name: use-case
+    description: "Choose the Life Sciences use case that applies to your requests"
   - name: version
     description: "Print the version this session is running, which can differ from what autoupdate has already downloaded"
   - name: voice
