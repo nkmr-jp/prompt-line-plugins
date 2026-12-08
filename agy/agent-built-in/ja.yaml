@@ -86,6 +86,9 @@ commands:
     argument-hint: "[conversation-id]"
   - name: rewind
     description: "会話を前のターンまたはチェックポイントに巻き戻す。エイリアス: /undo"
+  - name: run-workflow
+    description: "複数のエージェントを統率する短い Python スクリプトをエージェントに書かせる（Dynamic Workflows）"
+    argument-hint: "<task>"
   - name: skills
     description: 有効なアンビエント、グローバル、ワークスペーススキルの一覧を表示。--remote-agent セッションでは /plugin で接続したクラウドプラグインのスキルが Remote agent skills の下にプラグインごとにまとめて表示され、/skills reload で再表示できる（1.5.2 以降）
   - name: statusline
