@@ -44,6 +44,8 @@ commands:
   - name: cd
     description: "Move this session to a new working directory. The conversation's prompt cache is preserved and the new directory's CLAUDE.md is appended instead of rebuilding the system prompt. The session is relocated to the new directory's project storage, so --resume and --continue find it from there; as of v2.1.223 claude --resume <session-id> also finds the moved session from any other directory. Prompts you to trust the directory if you have not worked in it before, and Cd permission rules can restrict or disable targets. Typing a partial path shows matching directory suggestions; press Tab to accept one. To grant access to an extra directory without moving the session, use /add-dir"
     argument-hint: "<path>"
+  - name: changelog
+    description: "View the changelog in an interactive version picker. Select a specific version to see its release notes, or choose to show all versions. The notes appear in your transcript without entering the conversation Claude sees. Alias: /release-notes"
   - name: chrome
     description: Configure Claude in Chrome settings
   - name: clear
@@ -170,8 +172,6 @@ commands:
     description: "Show ways to keep working when a claude.ai usage limit blocks a request: wait and continue automatically when the limit resets, add usage credits, or upgrade your plan. Claude Code can also open this menu on its own when you hit a limit at your own terminal. Requires a claude.ai subscription. Does not appear in the command menu; type it in full. The wait-and-continue rows require v2.1.234 or later"
   - name: recap
     description: Generate a one-line summary of the current session on demand, separately from the automatic session recap that appears after you have been away
-  - name: release-notes
-    description: View the changelog in an interactive version picker. Select a specific version to see its release notes, or choose to show all versions. The notes appear in your transcript without entering the conversation Claude sees
   - name: reload-plugins
     description: "Reload all active plugins to apply pending changes without restarting. Reports counts for each reloaded component and flags any load errors. When the reload would change which MCP tools are loaded and invalidate the prompt cache, it warns and skips unless you pass --force. Also available in -p mode, the Agent SDK, and the desktop app, where it runs only on input typed directly into the session and does not apply plugin MCP server changes; requires v2.1.260 or later"
     argument-hint: "[--force]"
