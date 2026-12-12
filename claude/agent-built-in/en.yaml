@@ -44,6 +44,8 @@ commands:
   - name: cd
     description: "Move this session to a new working directory. The conversation's prompt cache is preserved and the new directory's CLAUDE.md is appended instead of rebuilding the system prompt. The session is relocated to the new directory's project storage, so --resume and --continue find it from there; as of v2.1.223 claude --resume <session-id> also finds the moved session from any other directory. Prompts you to trust the directory if you have not worked in it before, and Cd permission rules can restrict or disable targets. Typing a partial path shows matching directory suggestions; press Tab to accept one. To grant access to an extra directory without moving the session, use /add-dir"
     argument-hint: "<path>"
+  - name: changelog
+    description: "View the changelog in an interactive version picker. Select a specific version to see its release notes, or choose to show all versions. The notes appear in your transcript without entering the conversation Claude sees. Alias: /release-notes"
   - name: chrome
     description: Configure Claude in Chrome settings
   - name: clear
@@ -170,8 +172,6 @@ commands:
     description: "Show ways to keep working when a claude.ai usage limit blocks a request: wait and continue automatically when the limit resets, add usage credits, or upgrade your plan. Claude Code can also open this menu on its own when you hit a limit at your own terminal. Requires a claude.ai subscription. Does not appear in the command menu; type it in full. The wait-and-continue rows require v2.1.234 or later"
   - name: recap
     description: Generate a one-line summary of the current session on demand, separately from the automatic session recap that appears after you have been away
-  - name: release-notes
-    description: View the changelog in an interactive version picker. Select a specific version to see its release notes, or choose to show all versions. The notes appear in your transcript without entering the conversation Claude sees
   - name: reload-plugins
     description: "Reload all active plugins to apply pending changes without restarting. Reports counts for each reloaded component and flags any load errors. When the reload would change which MCP tools are loaded and invalidate the prompt cache, it warns and skips unless you pass --force. Also available in -p mode, the Agent SDK, and the desktop app, where it runs only on input typed directly into the session and does not apply plugin MCP server changes; requires v2.1.260 or later"
     argument-hint: "[--force]"
@@ -257,8 +257,6 @@ commands:
     description: Connect your GitHub account for cloud sessions using your local gh CLI credentials. /schedule prompts for this automatically if GitHub is not connected
   - name: workflows
     description: Open the workflow progress view to watch, pause, resume, or save running and completed workflows
-  - name: x-memory-held
-    description: "Runtime capabilities a published Artifact page can be granted — behavior static HTML cannot provide on its own, such as the page reading live or connected data, remembering what people do on it, keeping state shared across viewers, knowing who is viewing, asking Claude a question of its own, storing files people add, handing the viewer a file to save, or using the viewer's camera, microphone, location, screen or device motion. Serves this user's live capability roster and the typed call definitions. Load it whenever any such runtime behavior would make an artifact more useful, before writing the page"
 skills:
   - name: artifact-capabilities
     description: "Load the reference for the runtime capabilities a published artifact can use, such as calling your connectors or offering a file download, including which ones your account has. Offered in some sessions that have artifacts"
@@ -309,6 +307,9 @@ skills:
   - name: doctor
     description: "Run a setup checkup that diagnoses issues and can fix them. Checks installation health, including duplicate or leftover installs, PATH problems, and unparseable settings, finds unused skills, MCP servers, and plugins versus their context cost, flags slow hooks, and checks for a newer version on your release channel. Deduplicates local CLAUDE.md files against checked-in ones, trims content Claude could derive from the codebase, and moves the always-loaded guidance that remains into skills and nested CLAUDE.md files that load on demand. Also offers to make auto mode your default and to pre-approve frequently denied read-only commands. Reports findings first and asks for confirmation before changing anything. From the terminal, `claude doctor` prints read-only installation diagnostics without starting a session. Pass `prompt-audit` to audit your CLAUDE.md files, skills, agents, and commands for prompting patterns written for older models, with stale paths, stale commands, and contradicting instruction files leading the report (v2.1.283 or later). Alias: /checkup"
     argument-hint: "[prompt-audit [path]]"
+  - name: eval-builder
+    description: "Test `/code-review` against your repository's past bugs and tune `REVIEW.md` from the results, or test a Claude Approvals custom classifier. Requires a Claude subscription sign-in, Claude Code v2.1.346 or later, and feature-flag fetching"
+    argument-hint: "[question]"
   - name: fewer-permission-prompts
     description: Scan your transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project `.claude/settings.json` to reduce permission prompts.
   - name: loop
@@ -349,12 +350,8 @@ skills:
   - name: whiteboard
     description: "Make a new whiteboard from your brief as a Claude Whiteboards artifact, for example `/whiteboard a service map of the checkout flow`. Requires Claude Code v2.1.323 or later, a session where artifacts are available, and an account where the Whiteboards template is available. When your organization has that template off, the command doesn't appear, so ask an Owner to turn it on"
     argument-hint: "[brief]"
-  - name: whiteboard-mp
-    description: Sketch together on a live whiteboard Artifact that Claude draws on too
   - name: workflow-authoring
     description: "Load the reference for writing dynamic workflow scripts: the script API, resume behavior, quality patterns, and worked examples. Claude normally loads it on its own before writing a script; run it yourself before editing a saved script by hand. Available only when dynamic workflows are enabled, and requires v2.1.248 or later"
-  - name: workshop
-    description: Workshop a document through decisions presented as an Artifact
 agents:
   - name: Explore
     description: A fast agent optimized for searching and analyzing codebases. Includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit.

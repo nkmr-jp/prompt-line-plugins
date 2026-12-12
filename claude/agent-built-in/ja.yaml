@@ -44,6 +44,8 @@ commands:
   - name: cd
     description: "このセッションを新しい作業ディレクトリに移動する。会話のプロンプトキャッシュは保持され、システムプロンプトを再構築する代わりに新ディレクトリのCLAUDE.mdが追加される。セッションは移動先ディレクトリのプロジェクトストレージに移るため、--resume や --continue はそちらから見つけられる。v2.1.223以降は claude --resume <session-id> で他のどのディレクトリからでも移動後のセッションを見つけられる。未使用のディレクトリでは信頼するかを確認され、移動先は Cd の permission ルールで制限・無効化できる。パスを途中まで入力すると候補が表示され、Tab で確定できる。セッションを移動せず追加ディレクトリへのアクセスを付与するには /add-dir を使用"
     argument-hint: "<path>"
+  - name: changelog
+    description: "インタラクティブなバージョンピッカーで変更履歴を表示する。特定のバージョンを選んでリリースノートを見るか、全バージョンをまとめて表示できる。表示内容はトランスクリプトに出るだけで、Claude が読む会話には入らない。エイリアス: /release-notes"
   - name: chrome
     description: Claude in Chromeの設定を行う
   - name: clear
@@ -170,8 +172,6 @@ commands:
     description: "claude.ai の使用制限でリクエストがブロックされたときの継続方法を表示する: 制限のリセットを待って自動で再開する、使用量クレジットを追加する、プランをアップグレードする。自分のターミナルで制限に達した場合は Claude Code が自動でこのメニューを開くこともある。claude.ai のサブスクリプションが必要。コマンドメニューには表示されないため、全文を入力する。制限のリセットを待って再開する項目は v2.1.234 以降が必要"
   - name: recap
     description: 現在のセッションの1行サマリーをオンデマンドで生成する。しばらく離席した後に自動表示されるセッションリキャップとは別に、任意のタイミングで実行できる
-  - name: release-notes
-    description: インタラクティブなバージョンピッカーで変更履歴を表示する。特定のバージョンを選んでリリースノートを見るか、全バージョンをまとめて表示できる。表示内容はトランスクリプトに出るだけで、Claude が読む会話には入らない
   - name: reload-plugins
     description: "アクティブなプラグインをすべてリロードし、保留中の変更を再起動なしで適用する。リロードされたコンポーネント数とロードエラーを報告。読み込まれるMCPツールが変化してプロンプトキャッシュが無効化される場合は警告してスキップし、--force を渡すと強制実行する。-p モード・Agent SDK・デスクトップアプリでも利用できるが、その場合はセッションに直接入力したときのみ実行され、プラグインの MCP サーバーの変更は適用されない（v2.1.260 以降）"
     argument-hint: "[--force]"
@@ -257,8 +257,6 @@ commands:
     description: ローカルのgh CLI認証情報を使用して、クラウドセッション用にGitHubアカウントを接続する。GitHub未接続の場合は /schedule が自動的に接続を促す
   - name: workflows
     description: ワークフロー進捗ビューを開き、実行中および完了したワークフローの監視・一時停止・再開・保存を行う
-  - name: x-memory-held
-    description: "公開された Artifact ページに付与できるランタイム機能。静的 HTML だけでは実現できない動作（ライブデータや接続済みデータの読み込み、閲覧者が行った操作の保持、閲覧者間で共有される状態の維持、閲覧者の識別、Claude への質問、閲覧者が追加するファイルの保存、閲覧者への保存用ファイルの提供、カメラ・マイク・位置情報・画面・デバイスモーションの利用など）が対象。このユーザーの現在の機能一覧と型付きの呼び出し定義を返す。こうした動作が Artifact をより役立てる場合は、ページを書く前に必ず読み込む"
 skills:
   - name: artifact-capabilities
     description: "公開した Artifact が使えるランタイム機能のリファレンスを読み込む。コネクタの呼び出しやファイルダウンロードの提供などが対象で、自分のアカウントで使える機能もわかる。Artifacts が使える一部のセッションで提供される"
@@ -309,6 +307,9 @@ skills:
   - name: doctor
     description: "セットアップ全体を点検し、見つかった問題を診断して修正まで行う。インストール状態（重複や残存インストールを含む）・PATHの問題・解析できない設定ファイルを確認し、コンテキストコストに見合わない未使用のスキル・MCPサーバー・プラグインを洗い出し、遅いフックを検出し、リリースチャンネル上の新バージョンの有無も確認する。ローカルのCLAUDE.mdをコミット済みのものと突き合わせて重複を整理し、コードベースから読み取れる内容を削り、残った常時ロードのガイダンスをスキルや必要時にロードされるネストしたCLAUDE.mdへ移す。さらに auto モードをデフォルトにすることや、頻繁に拒否している読み取り専用コマンドの事前承認も提案する。変更前に必ず結果を提示して確認を求める。ターミナルから `claude doctor` を実行すると、セッションを開始せずに読み取り専用のインストール診断を表示する。`prompt-audit` を渡すと、CLAUDE.md・スキル・エージェント・コマンドに旧世代モデル向けのプロンプト記法が残っていないかを監査し、古いパス・古いコマンド・矛盾する指示ファイルをレポートの先頭に示す（v2.1.283 以降）。エイリアス: /checkup"
     argument-hint: "[prompt-audit [path]]"
+  - name: eval-builder
+    description: "過去のバグに対して `/code-review` をテストし、その結果をもとに `REVIEW.md` を調整する。Claude Approvals のカスタム分類器をテストすることもできる。Claude サブスクリプションでのサインイン、Claude Code v2.1.346 以降、機能フラグ取得が必要"
+    argument-hint: "[question]"
   - name: fewer-permission-prompts
     description: トランスクリプトから頻出するread-onlyのBashとMCPツール呼び出しをスキャンし、プロジェクトの `.claude/settings.json` に優先度付きのallowlistを追加してパーミッションプロンプトを削減する
   - name: loop
@@ -349,12 +350,8 @@ skills:
   - name: whiteboard
     description: "指示内容から Claude Whiteboards の Artifact として新しいホワイトボードを作成する（例: `/whiteboard a service map of the checkout flow`）。Claude Code v2.1.323 以降、Artifacts が使えるセッション、Whiteboards テンプレートが使えるアカウントが必要。組織でテンプレートが無効になっているとコマンドが表示されないため、Owner に有効化を依頼する"
     argument-hint: "[brief]"
-  - name: whiteboard-mp
-    description: Claude も一緒に描き込むライブなホワイトボード Artifact 上で共同スケッチする
   - name: workflow-authoring
     description: "dynamic workflow スクリプトを書くためのリファレンスを読み込む。スクリプト API、resume の挙動、品質パターン、実例をカバーする。通常は Claude がスクリプト作成前に自動で読み込むが、保存済みスクリプトを手動で編集する前は自分で実行するとよい。dynamic workflows が有効な場合のみ利用可能で、v2.1.248 以降が必要"
-  - name: workshop
-    description: Artifact 上で提示される選択を通じてドキュメントを検討・作り込む
 agents:
   - name: Explore
     description: コードベースの検索と分析に最適化された高速なエージェント。Bash と MCP ツールを使え、Edit・Write・NotebookEdit は使えない
