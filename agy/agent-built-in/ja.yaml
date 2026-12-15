@@ -40,6 +40,9 @@ commands:
     description: コンテキスト使用状況、トークン消費量、モデル制限の詳細を表示
   - name: copy
     description: 最新のアシスタントの応答内容をクリップボードにコピー
+  - name: credentials
+    description: "リモートエージェントセッションでクラウドの認証情報とシークレットを管理する。引数なしで実行すると、マスク入力でシークレットを追加・ローテーションする。エイリアス: /creds"
+    argument-hint: "[list|delete <credential-id>]"
   - name: credits
     description: 残りの G1 クレジット残高と購入リンクを表示。GEMINI_API_KEY で接続している場合は、API キーが AI クレジットを使わないため利用できない（1.5.11 以降）
   - name: diff
@@ -63,6 +66,8 @@ commands:
     description: Google アカウントまたはアクティブセッションからログアウト
   - name: mcp
     description: Model Context Protocol (MCP) サーバーの設定とツールを管理
+  - name: migrate-agent-settings
+    description: "Claude Code、Codex、Cursor、Gemini CLI の MCP サーバー、スキル、スラッシュコマンド、サブエージェント、指示ファイルを探索し、1 つの Antigravity プラグインに移行する"
   - name: model
     description: セッションで使用する基盤モデルを切り替え・設定する。別のモデルで1回だけプロンプトを実行し、終わったら元のモデルに戻すこともできる。effort を付けずに基本モデル名だけを指定すると、そのモデルの既定の思考レベルが使われる
     argument-hint: "[model]"

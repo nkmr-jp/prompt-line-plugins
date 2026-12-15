@@ -40,6 +40,9 @@ commands:
     description: View detailed context breakdown, token consumption, and model limits
   - name: copy
     description: Copy the latest completed assistant output or response to clipboard
+  - name: credentials
+    description: "Manage cloud credentials and secrets in Remote Agents sessions. With no arguments, adds or rotates secrets using masked input. Alias: /creds"
+    argument-hint: "[list|delete <credential-id>]"
   - name: credits
     description: Show remaining G1 credits balance and subscription purchase link. Not available when you connect with a GEMINI_API_KEY, since API keys don't use AI credits (1.5.11 or later)
   - name: diff
@@ -63,6 +66,8 @@ commands:
     description: Log out of your Google account or active session
   - name: mcp
     description: Manage Model Context Protocol (MCP) server configurations and tools
+  - name: migrate-agent-settings
+    description: "Discover and migrate MCP servers, skills, slash commands, subagents, and instruction files from Claude Code, Codex, Cursor, and Gemini CLI into one Antigravity plugin"
   - name: model
     description: Set or switch the active foundation model for the current session, or run a single prompt on another model and then return the session to the model it was using. A base model name without an effort level picks that model's default thinking level
     argument-hint: "[model]"
