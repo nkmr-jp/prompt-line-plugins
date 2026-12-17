@@ -70,12 +70,6 @@ commands:
     argument-hint: "[N]"
   - name: daemon
     description: Manage background services and routines
-  - name: design-consent
-    description: Grant Claude agent access to your Design projects
-  - name: design-login
-    description: "Authorize design-system access for /design-sync with your claude.ai account. Sign in whenever /design-sync or /design consent tells you to. This sign-in is for the standalone Claude Design site at claude.ai/design, which closes by December 14, 2026"
-  - name: design-revoke
-    description: Revoke Claude agent access to your Design projects
   - name: desktop
     description: "Continue the current session in the Claude Code Desktop app. Requires macOS, x64 Windows, or a Linux desktop (Linux requires v2.1.335 or later) and a Claude subscription. Alias: /app"
   - name: diff

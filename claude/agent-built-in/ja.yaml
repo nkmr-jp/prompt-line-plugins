@@ -70,12 +70,6 @@ commands:
     argument-hint: "[N]"
   - name: daemon
     description: バックグラウンドサービスと routines を管理する
-  - name: design-consent
-    description: Claude エージェントに Design プロジェクトへのアクセスを許可する
-  - name: design-login
-    description: "/design-sync 用のデザインシステムアクセスを claude.ai アカウントで認可する。/design-sync や /design consent にサインインを求められたら実行する。このサインインは claude.ai/design のスタンドアロン版 Claude Design サイト向けで、同サイトは 2026年12月14日までに閉鎖される"
-  - name: design-revoke
-    description: Claude エージェントの Design プロジェクトへのアクセスを取り消す
   - name: desktop
     description: "現在のCLIセッションをClaude Code Desktopアプリに引き継ぐ。macOS、x64 の Windows、または Linux デスクトップ（Linux は v2.1.335 以降）と Claude のサブスクリプションが必要。エイリアス: /app"
   - name: diff
