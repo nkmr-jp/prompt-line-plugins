@@ -136,6 +136,8 @@ commands:
   - name: model
     description: AIモデルを切り替え、新規セッションのデフォルトとして保存する。対応モデルでは左右矢印キーで推論レベルを調整可能。引数なしでピッカーを開き、`s`キーで現在のセッションのみ切り替え。すでに出力のある会話では、次の応答がキャッシュなしで全履歴を読み直すことになるため、ピッカーが確認を求める。確定後は現在の応答の完了を待たずに適用される。-p モードではピッカーの代わりにモデル引数を渡して利用でき、その場合は現在のセッションにのみ適用され、デフォルトとしては保存されない。Claude Codeが認識できるモデルについては、ピッカーに Bedrock・Vertex AI・LLMゲートウェイの生のIDではなくモデル名が表示される（v2.1.261 以降）。Anthropic APIでは Fable が常に一覧に表示され、組織の設定で無効化されている場合のみグレーアウトされる（v2.1.277 以降）
     argument-hint: "[model]"
+  - name: notifications
+    description: このセッションの通知を一覧表示する
   - name: output-style
     description: "利用可能な output style を一覧表示、または指定したスタイルに切り替える。Remote Control 経由やクラウド・ヘッドレスセッションでも利用できる（v2.1.269 以降）"
     argument-hint: "[style]"
@@ -218,6 +220,9 @@ commands:
   - name: subtask
     description: "フォーク済みサブエージェントを起動する。会話全体を引き継いだバックグラウンドサブエージェントがタスクを実行し、その間も作業を続けられる。完了するとこの会話に結果が返る。会話を別のバックグラウンドセッションにコピーする場合は /fork を使う。agent view を無効にしている場合は利用できず、その環境では /fork がフォーク済みサブエージェントを起動する"
     argument-hint: "<task>"
+  - name: tags
+    description: "使用量レポートに使うタグを選ぶ。tag=value の組を渡すか、clear で削除する"
+    argument-hint: "[tag=value ...|clear]"
   - name: tasks
     description: "現在のセッションのバックグラウンド処理を一覧・管理する。完了済みのサブエージェントも含まれる。各行にステータスアイコンが表示され、ページキー・マウスホイール・クリックで一覧を操作できる（v2.1.283 以降）。Claude Code が自身のために実行するバックグラウンド処理は「System tasks」の1行にまとめられ、Enter で中身を表示する（v2.1.285 以降）。このセッションのスケジュール済みタスク、/loop の wakeup、goal、この会話の fork も一覧に含まれ、x を押すと確認のうえ停止できる（v2.1.329 以降）。エイリアス: /bashes"
   - name: team-onboarding

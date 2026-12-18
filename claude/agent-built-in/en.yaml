@@ -136,6 +136,8 @@ commands:
   - name: model
     description: Switch the AI model and save it as the default for new sessions. For models that support it, use left/right arrows to adjust effort level. Without an argument, opens a picker; press `s` on a row to switch for the current session only. The picker asks for confirmation when the conversation has prior output, since the next response re-reads the full history without cached context. Once confirmed, the change applies without waiting for the current response to finish. Also available in -p mode with a model argument instead of the picker, where it applies to the current session only and is not saved as your default. The picker shows a model's name instead of its raw Bedrock, Vertex AI, or LLM gateway ID when Claude Code recognizes it, which requires v2.1.261 or later. On the Anthropic API, Fable always appears in the list and is greyed out only when your organization's settings disable it, which requires v2.1.277 or later
     argument-hint: "[model]"
+  - name: notifications
+    description: List this session's notifications
   - name: output-style
     description: "List the available output styles or switch to one, including over Remote Control and in cloud and other headless sessions. Requires v2.1.269 or later"
     argument-hint: "[style]"
@@ -218,6 +220,9 @@ commands:
   - name: subtask
     description: "Spawn a forked subagent: a background subagent that inherits the full conversation and works on the task while you keep working, returning its result to this conversation when it finishes. To copy the conversation into a separate background session instead, use /fork. Unavailable when agent view is turned off, where /fork spawns the forked subagent instead"
     argument-hint: "<task>"
+  - name: tags
+    description: "Choose tags for usage reports. Pass tag=value pairs, or clear to remove them"
+    argument-hint: "[tag=value ...|clear]"
   - name: tasks
     description: "View and manage background work in the current session, including subagents that have finished. Rows show a status icon, and the list supports page keys, the mouse wheel, and clicks (v2.1.283 or later). Background work Claude Code runs for itself is folded under one \"System tasks\" row; press Enter on it to show those tasks (v2.1.285 or later). Also lists this session's scheduled tasks, /loop wakeups, the goal, and this conversation's forks; x stops one after asking (v2.1.329 or later). Alias: /bashes"
   - name: team-onboarding
