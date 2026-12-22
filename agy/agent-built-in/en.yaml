@@ -39,7 +39,8 @@ commands:
   - name: context
     description: View detailed context breakdown, token consumption, and model limits
   - name: copy
-    description: Copy the latest completed assistant output or response to clipboard
+    description: "Copy the last agent response, the n-th most recent response, or the latest /btw answer to the clipboard"
+    argument-hint: "[n|btw]"
   - name: credentials
     description: "Manage cloud credentials and secrets in Remote Agents sessions. With no arguments, adds or rotates secrets using masked input. Alias: /creds"
     argument-hint: "[list|delete <credential-id>]"
@@ -48,14 +49,15 @@ commands:
   - name: diff
     description: "View uncommitted working tree changes and per-turn diffs. The file view has syntax highlighting and folds unchanged lines: each hunk header shows how many lines are hidden, Ctrl+O expands or collapses the nearest fold, and f toggles between changes only and the whole file (1.3.5 or later). The Commit Tree and Per Turn views also support f and Ctrl+O, and Per Turn combines multiple edits to a file in one turn into a single diff (1.4.4 or later). Press / to search the file list and file view: matches are highlighted as you type, Enter jumps to the first match, and n/N step through matches across every file (1.4.3 or later); matches inside folded lines are counted as hidden, and f shows them (1.4.5 or later). The exact words that changed within each modified line are highlighted in every color scheme (1.4.6 or later). In Per Turn, [ and ] jump to the first file of the previous or next turn, wrapping around at either end (1.4.8 or later)"
   - name: effort
-    description: "Set the reasoning effort for the current model from an effort gauge that reflects the levels each model supports; the gauge is also available in /model. Usage: /effort [low|medium|high]"
-    argument-hint: "[low|medium|high]"
+    description: "Set or inspect the reasoning effort for the current model (low through max, depending on the model) from an effort gauge that reflects the levels each model supports; the gauge is also available in /model"
+    argument-hint: "[level]"
   - name: exit
     description: "Exit the Antigravity CLI. Alias: /quit"
   - name: feedback
     description: "Submit feedback, logs, or bug reports to the Antigravity team. Alias: /bug"
   - name: fork
-    description: "Fork the current conversation into a new thread or branch. Alias: /branch"
+    description: "Branch the current conversation into a new parallel session, optionally in another project. Alias: /branch"
+    argument-hint: "[project_id]"
   - name: help
     description: Show available slash commands, keybindings, and help information
   - name: hooks
@@ -104,6 +106,9 @@ commands:
     argument-hint: "<task>|board"
   - name: tasks
     description: View and manage background subagents, tasks, and worker processes. Since 1.3.1 it also lists timers and recurring jobs the agent schedules and other tools running in the background, shown as completed or failed
+  - name: theme
+    description: "Open the interactive Color Scheme picker, switch to a named scheme, or run import, new, and delete for custom color themes (1.5.24 or later)"
+    argument-hint: "[scheme]"
   - name: thinking
     description: "Stream the model's full thinking live in the transcript while it thinks, and keep finished thoughts expanded without pressing Ctrl+O. Saved as \"showThinking\" in settings.json and off by default (1.5.14 or later). Usage: /thinking [on|off]"
     argument-hint: "[on|off]"
@@ -113,20 +118,25 @@ commands:
   - name: usage
     description: "View model quota usage and rate limits. Not available when you connect with a GEMINI_API_KEY, which has no account quota to show; check the key's usage in AI Studio instead (1.5.11 or later). Alias: /quota"
   - name: voice
-    description: "Dictate a prompt using your microphone (toggle voice dictation). Not available when you connect with a GEMINI_API_KEY (1.5.12 or later). Alias: /record"
+    description: "Talk with the agent by voice (/voice live, a spoken two-way conversation; also F6) or dictate a prompt using your microphone (/voice dictate). Not available when you connect with a GEMINI_API_KEY (1.5.12 or later). Alias: /record (always dictates)"
+    argument-hint: "[live|dictate]"
 
 skills:
   - name: boost
     description: Activate high-powered deep thinking, strategic planning, multiple perspectives, and rigorous verification
+    argument-hint: "<task>"
   - name: browser
     description: Automate web browsing, search the web, and interact with web applications via headless browser
+    argument-hint: "<task>"
   - name: goal
     description: Run a long-running autonomous task (e.g., overnight) and not stop until the goal is fully achieved
     argument-hint: "<goal>"
   - name: grill-me
     description: Conduct an interactive interview to align on design decisions and clarify requirements before starting work
+    argument-hint: "[task]"
   - name: learn
     description: Persist user corrections, learned preferences, or complex environment setups for future sessions
+    argument-hint: "[instruction]"
   - name: plan
     description: Formulate and align on a detailed multi-step implementation plan before executing code changes
     argument-hint: "[task]"

@@ -13,7 +13,7 @@ commands:
     description: Add a working directory for file access during the current session. Typing a partial path shows matching directory suggestions; press Tab to accept one. Most .claude/ configuration is not discovered from the added directory. Most network paths, such as UNC shares, cannot be added. A successful add runs your DirectoryAdded hooks. Can also be run while Claude is responding; you confirm the directory right away and Claude's next tool call in the same turn can access it, which requires v2.1.234 or later
     argument-hint: "<path>"
   - name: advisor
-    description: "Enable or disable the advisor tool, which consults a second model for guidance at key moments during a task. Accepts fable, opus, sonnet, or a full model ID; fable requires Fable 5 access. Without an argument, opens a picker. In a session without an interactive terminal, or over Remote Control, pass the model or off as an argument; with no argument there, it prints the current advisor as text. These forms require v2.1.260 or later"
+    description: "Enable or disable the advisor tool, which consults a second model for guidance at key moments during a task. Accepts fable, opus, sonnet, or a full model ID; fable requires Fable 5 access. Without an argument, opens a picker. In a session without an interactive terminal, or over Remote Control, pass the model or off as an argument; with no argument there, it prints the current advisor as text. These forms require v2.1.260 or later. Deprecated: turns off January 2027"
     argument-hint: "[model|off]"
   - name: agents
     description: "Prints a reminder to ask Claude to create or manage subagents, or to edit the .claude/agents/ or ~/.claude/agents/ files directly. Earlier versions opened an interactive management interface"
@@ -30,6 +30,9 @@ commands:
   - name: background
     description: "Detach the current session to run as a background agent and free this terminal. Pass a prompt to send one more instruction before detaching. Monitor the session with `claude agents`. To copy the conversation into a new background session while this one keeps running, use /fork. While a /ship or /steward watch is on, see Messages during a watch. Alias: /bg"
     argument-hint: "[prompt]"
+  - name: big-bets
+    description: "Start a cloud session to find the work that could make or save you the most money. Rolling out gradually, so check whether your / menu lists it. Requires v2.1.354 or later"
+    argument-hint: "[area or idea]"
   - name: branch
     description: Create a branch of the current conversation at this point to try a different direction without losing the conversation as it stands. Switches you into the branch and preserves the original, which you can return to with /resume. To run a copy as a separate background session instead of switching into it, use /fork; to hand a side task to a subagent that reports back into this conversation, use /subtask
     argument-hint: "[name]"
@@ -39,7 +42,7 @@ commands:
     description: Ask a quick side question without adding to the conversation. Without a question, reopens the overlay on your most recent side question from this session so you can browse earlier answers; with no side questions yet, it prints a usage line
     argument-hint: "[question]"
   - name: buddy
-    description: "Hatch or pick a virtual pet. Available from December 15 to January 3 (UTC)"
+    description: "From December 15 through January 3 UTC, hatch or pick a virtual pet that sits beside the message box. Requires a Pro, Max, or Ultra plan. In the terminal, use Claude Code v2.1.347 or later and fullscreen mode"
   - name: bug
     description: "Report a bug or share your conversation. You choose how much session history to include and confirm on a consent screen before anything is sent. When signed in to Anthropic on a first-party connection the report goes to Anthropic; on a third-party provider or without Anthropic credentials it is written to a local archive under ~/.claude/feedback-bundles/ that you forward yourself. In the VS Code extension it opens the extension's own feedback dialog instead, which requires v2.1.229 or later. When run while Claude is responding, the dialog opens immediately instead of being queued until the turn finishes, which requires v2.1.232 or later. From v2.1.328, it asks Yes or No before sending, so repeated Enters no longer send a report. Alias: /share"
     argument-hint: "[report]"
@@ -139,7 +142,7 @@ commands:
     description: Switch the AI model and save it as the default for new sessions. For models that support it, use left/right arrows to adjust effort level. Without an argument, opens a picker; press `s` on a row to switch for the current session only. The picker asks for confirmation when the conversation has prior output, since the next response re-reads the full history without cached context. Once confirmed, the change applies without waiting for the current response to finish. Also available in -p mode with a model argument instead of the picker, where it applies to the current session only and is not saved as your default. The picker shows a model's name instead of its raw Bedrock, Vertex AI, or LLM gateway ID when Claude Code recognizes it, which requires v2.1.261 or later. On the Anthropic API, Fable always appears in the list and is greyed out only when your organization's settings disable it, which requires v2.1.277 or later
     argument-hint: "[model]"
   - name: notifications
-    description: List this session's notifications
+    description: "List this session's notifications, such as an expiring login or an MCP server that needs sign-in. Rolling out gradually, so check whether your / menu lists it. Requires v2.1.348 or later"
   - name: output-style
     description: "List the available output styles or switch to one, including over Remote Control and in cloud and other headless sessions. Requires v2.1.269 or later"
     argument-hint: "[style]"
@@ -150,8 +153,8 @@ commands:
   - name: permissions
     description: "Manage allow, ask, and deny rules for tool permissions. Opens an interactive dialog to view rules by scope, add or remove rules, manage working directories, and review recent auto mode denials. An Auto mode tab lets you view and edit auto mode classifier rules, which requires v2.1.246 or later; in the desktop app, edit your settings files instead. Can also be opened while Claude is responding; the dialog appears immediately and your changes apply starting with Claude's next tool call in the same turn, which requires v2.1.234 or later. Alias: /allowed-tools"
   - name: plan
-    description: "Enter plan mode directly from the prompt. Pass an optional description to enter plan mode and immediately start with that task, for example /plan fix the auth bug"
-    argument-hint: "[description]"
+    description: "Have Claude write a plan before it starts the work, in plan mode or a sidebar. Pass an optional description to start with that task, for example /plan fix the auth bug. To open the session's plan in the sidebar or your editor, run /plan open in a local terminal session; when /plan open uses your editor, Claude Code also turns on plan mode"
+    argument-hint: "[open|description]"
   - name: plugin
     description: "Manage Claude Code plugins. Run with no argument to open the plugin menu, or pass a subcommand such as list, install, enable, or disable to act directly. install accepts --marketplace <source>, which offers to add that marketplace before installing the plugin and requires v2.1.275 or later. Claude Code can activate a plugin during the install; the install summary tells you whether it did or whether to run /reload-plugins"
     argument-hint: "[subcommand]"
@@ -163,7 +166,8 @@ commands:
   - name: privacy-settings
     description: View and update your privacy settings or get a link to them on claude.ai. Only available for Pro, Max, and Ultra plan subscribers
   - name: project
-    description: Set the claude.ai Project for this session's usage reports
+    description: "Set the claude.ai Project for this session's usage reports. Requires v2.1.345 or later and feature-flag fetching. Available on Enterprise plans, depending on your organization's data and compliance setup"
+    argument-hint: "[id|address|clear] [--save]"
   - name: radio
     description: Open Claude FM lo-fi radio in your browser. Prints the stream URL when no browser is available
   - name: rate-limit-options
@@ -189,7 +193,7 @@ commands:
     argument-hint: "[session]"
   - name: review
     description: "Alias of /code-review: reviews the current diff, or a PR number, branch, or path you pass, such as /review 1234, and takes the same effort levels and flags. With no level given, it reuses the last low through max level you typed. For a deep cloud review use /code-review ultra"
-    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default] [pr#|branch|path]"
+    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n|all|default] [pr#|branch|path]"
   - name: rewind
     description: "Rewind the conversation and/or code to a previous point, or summarize from a selected message. See checkpointing. Aliases: /checkpoint, /undo"
   - name: sandbox
@@ -223,7 +227,7 @@ commands:
     description: "Spawn a forked subagent: a background subagent that inherits the full conversation and works on the task while you keep working, returning its result to this conversation when it finishes. To copy the conversation into a separate background session instead, use /fork. Unavailable when agent view is turned off, where /fork spawns the forked subagent instead"
     argument-hint: "<task>"
   - name: tags
-    description: "Choose tags for usage reports. Pass tag=value pairs, or clear to remove them"
+    description: "Choose up to five of your admin's tags for this session's usage reports. Run /tags alone to pick from a list, pass tag=value pairs, or clear to remove them. Available on Enterprise plans, depending on your organization's data and compliance setup. Requires v2.1.345 or later, a claude.ai sign-in, feature-flag fetching, and a tag with predefined values that's Optional or Required for Chats and sessions. Not available in cloud sessions"
     argument-hint: "[tag=value ...|clear]"
   - name: tasks
     description: "View and manage background work in the current session, including subagents that have finished. Rows show a status icon, and the list supports page keys, the mouse wheel, and clicks (v2.1.283 or later). Background work Claude Code runs for itself is folded under one \"System tasks\" row; press Enter on it to show those tasks (v2.1.285 or later). Also lists this session's scheduled tasks, /loop wakeups, the goal, and this conversation's forks; x stops one after asking (v2.1.329 or later). Alias: /bashes"
@@ -284,8 +288,8 @@ skills:
     description: "Have Claude carry out a task in your browser, such as testing a page, filling a form, or reading console logs, through Claude in Chrome. Available when Chrome integration is enabled for the session, for example with claude --chrome, or when Claude Code can offer to install the extension"
     argument-hint: "[task]"
   - name: code-review
-    description: "Review the current diff, or a PR number, branch, or path you pass, for correctness bugs at the given effort level; depending on your model and effort level, the review also covers cleanup opportunities. Lower effort returns fewer, higher-confidence findings; high through max give broader coverage; `ultra` runs a deep multi-agent cloud review. With no effort level, reuses the level you typed last, falling back to the session's effort level if you have never typed one. Runs as a background subagent so review work stays out of your conversation. Pass `--fix` to apply findings to the working tree, or `--comment` to post them as inline comments on a GitHub pull request or as notes on a GitLab merge request (GitLab requires v2.1.257 or later). With `ultra` on a github.com PR target, `--post` preselects posting the finished findings to the PR in the launch dialog, which requires v2.1.227 or later. Pass `--max-findings <n>` or `all` to report more or fewer findings than the usual limit; the choice is reused until you pass `--max-findings default` (v2.1.288 or later). On most models, each finding is marked Important, Pre-existing, or Nit and the review reports only bugs and CLAUDE.md violations, leaving cleanups to /simplify (v2.1.328 or later); with no target it reviews only the current branch of a stack (v2.1.347 or later); before that it reviews the whole branch against the default branch (v2.1.329 or later). Aliases: /review, /ship:review"
-    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default] [pr#|branch|path]"
+    description: "Review the current diff, or a PR number, branch, or path you pass, for correctness bugs at the given effort level; depending on your model and effort level, the review also covers cleanup opportunities. Lower effort returns fewer, higher-confidence findings; high through max give broader coverage; `ultra` runs a deep multi-agent cloud review. With no effort level, reuses the level you typed last, falling back to the session's effort level if you have never typed one. Runs as a background subagent so review work stays out of your conversation. Pass `--fix` to apply findings to the working tree, or `--comment` to post them as inline comments on a GitHub pull request or as notes on a GitLab merge request (GitLab requires v2.1.257 or later). With `ultra` on a github.com PR target, `--post` preselects posting the finished findings to the PR in the launch dialog, which requires v2.1.227 or later. Pass `--max-findings <n>` or `all` to report more or fewer findings than the usual limit; the choice is reused until you pass `--max-findings default` (v2.1.288 or later). On most models, each finding is marked Important, Pre-existing, or Nit and the review reports only bugs and CLAUDE.md violations, leaving cleanups to /simplify (v2.1.328 or later); on Opus 5.5 and Fable below max effort it looks for missed bugs and hides minor findings, which `--include-nits` or `--include-pre-existing` shows (v2.1.348 or later; v2.1.352 or later in `claude -p` and VS Code); with no target it reviews only the current branch of a stack (v2.1.347 or later); before that it reviews the whole branch against the default branch (v2.1.329 or later). Aliases: /review, /ship:review"
+    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n|all|default] [pr#|branch|path]"
   - name: code-walkthrough
     description: Generate an interactive walkthrough artifact for code
   - name: commit
