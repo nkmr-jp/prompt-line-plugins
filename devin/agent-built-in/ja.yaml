@@ -74,7 +74,7 @@ commands:
   - name: export
     description: エクスポート情報を表示する。会話のエクスポートは --export CLIフラグで有効化する
   - name: fast
-    description: 利用可能な最速モデル（SWE-1.6 Fast）に切り替える。またはそのモデルでプロンプトを実行する
+    description: 現在のモデルファミリーの Fast Mode 版に切り替える。またはそのモデルでプロンプトを実行する
     argument-hint: "[prompt]"
   - name: feedback
     description: 最後の応答を評価する
@@ -88,7 +88,7 @@ commands:
     description: "完了するまでエージェントが取り組み続けるゴールを設定する。ターンが終わるたびに自動で続行し、ゴールの完了またはブロックを報告するまで作業する。引数なしの /goal で状態を表示し、/goal resume で中断後に再開、/goal clear でゴールを破棄する。50 ターンで自動的に一時停止する。プロンプトベースのプランでは利用不可。/loop の後継"
     argument-hint: "[<objective>|resume|clear]"
   - name: handoff
-    description: ローカルセッションでは、専用のVM・ブラウザ・完全なrepoアクセスを持つcloud Devinセッションにタスクを引き継ぐ。会話コンテキスト・現在のgitブランチ・未コミットのdiffをパッケージする。タスク説明がなければcloudセッションは中断したところから続行する。空のプロンプトで & と入力するのがショートカット。cloudセッションでは、セッションのプルリクエストのブランチを取得してチェックアウトし、cloudセッションの要約を背景コンテキストとして受け取ったローカルセッションで作業を続ける
+    description: ローカルセッションでは、専用のVM・ブラウザ・完全なrepoアクセスを持つcloud Devinセッションにタスクを引き継ぐ。会話コンテキスト・現在のgitブランチ・未コミットのdiffをパッケージする。タスク説明がなければcloudセッションは中断したところから続行する。空のプロンプトで & と入力するのがショートカット。cloudセッションでは、プルリクエストの有無にかかわらずローカルで作業を続ける。プルリクエストがあれば、先にそのブランチを取得してチェックアウトする。新しいローカルセッションはcloudセッションの要約を背景コンテキストとして受け取る
     argument-hint: "[task]"
   - name: help
     description: 利用可能なスラッシュコマンドを表示する
@@ -125,7 +125,7 @@ commands:
   - name: org
     description: Devin組織を選択する
   - name: pickup
-    description: このcloudセッションのプルリクエストのブランチをチェックアウトし、ローカルで作業を続ける（cloudセッションでの /handoff と同じ）。新しいローカルセッションはcloudセッションの要約を背景コンテキストとして受け取る
+    description: プルリクエストの有無にかかわらず、このcloudセッションの作業をローカルで続ける（cloudセッションでの /handoff と同じ）。プルリクエストがあれば、先にそのブランチをチェックアウトする。新しいローカルセッションはcloudセッションの要約を背景コンテキストとして受け取る
   - name: plan
     description: Planモード（読み取り専用のプランニング）に切り替える。またはプロンプトを渡してプランする
     argument-hint: "[prompt]"
