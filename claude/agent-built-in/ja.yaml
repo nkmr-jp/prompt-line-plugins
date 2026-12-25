@@ -13,7 +13,7 @@ commands:
     description: 現在のセッションにファイルアクセス用の作業ディレクトリを追加する。パスを途中まで入力すると候補が表示され、Tab で確定できる。追加したディレクトリ配下の .claude/ 設定はほとんど読み込まれない。UNC 共有などのネットワークパスはほとんど追加できない。追加に成功すると DirectoryAdded フックが実行される。Claude の応答中にも実行でき、その場でディレクトリを確認すると同じターン内の次のツール呼び出しから参照できる（v2.1.234 以降）
     argument-hint: "<path>"
   - name: advisor
-    description: "タスク中の重要な局面で2つ目のモデルに助言を求めるadvisorツールを有効化/無効化する。fable、opus、sonnet、またはフルモデルIDを指定可能。fable の指定には Fable 5 へのアクセス権が必要。引数なしでピッカーを開く。対話ターミナルの無いセッションや Remote Control 経由では、モデルまたは off を引数として渡す。そこで引数なしに実行すると、現在の advisor をテキストで表示する。これらの形式は v2.1.260 以降が必要"
+    description: "タスク中の重要な局面で2つ目のモデルに助言を求めるadvisorツールを有効化/無効化する。fable、opus、sonnet、またはフルモデルIDを指定可能。fable の指定には Fable へのアクセス権が必要。引数なしでピッカーを開く。対話ターミナルの無いセッションや Remote Control 経由では、モデルまたは off を引数として渡す。そこで引数なしに実行すると、現在の advisor をテキストで表示する。これらの形式は v2.1.260 以降が必要。非推奨: 2027 年 1 月に無効化される予定"
     argument-hint: "[model|off]"
   - name: agents
     description: "サブエージェントの作成・管理を Claude に依頼するか、.claude/agents/ または ~/.claude/agents/ のファイルを直接編集するよう促すリマインダーを表示する。旧バージョンでは対話的な管理インターフェースを開いていた"
@@ -30,6 +30,9 @@ commands:
   - name: background
     description: "現在のセッションをバックグラウンドエージェントとしてデタッチし、ターミナルを解放する。プロンプトを渡すとデタッチ前に追加の指示を送信できる。デタッチしたセッションは `claude agents` で監視できる。このセッションを動かしたまま会話を新しいバックグラウンドセッションにコピーするには /fork を使う。/ship や /steward の見守り中は「Messages during a watch」を参照。エイリアス: /bg"
     argument-hint: "[prompt]"
+  - name: big-bets
+    description: "最も大きな利益やコスト削減につながりそうな仕事を探すクラウドセッションを開始する。段階的にロールアウト中のため、/ メニューに表示されるか確認すること。v2.1.354 以降が必要"
+    argument-hint: "[area or idea]"
   - name: branch
     description: 現在の会話のこの時点でブランチを作成し、今の会話を失わずに別の方向を試せるようにする。作成したブランチに切り替わり、元の会話は保持されて /resume から戻れる。自分が切り替わらずにコピーを独立したバックグラウンドセッションとして動かしたい場合は /fork、結果がこの会話に戻ってくるサブエージェントに脇作業を任せたい場合は /subtask を使う
     argument-hint: "[name]"
@@ -38,12 +41,16 @@ commands:
   - name: btw
     description: 会話に追加せずに素早くサイドクエスチョンをする。質問を省略すると、このセッションで直近に尋ねたサイドクエスチョンのオーバーレイを再度開き、過去の回答をたどれる。まだサイドクエスチョンが無い場合は使い方の1行が表示される
     argument-hint: "[question]"
+  - name: buddy
+    description: "12月15日から翌年1月3日まで（UTC）、メッセージ入力欄の横に居座る仮想ペットを孵化させる、または選ぶ。Pro / Max / Ultra プランが必要。ターミナルでは Claude Code v2.1.347 以降とフルスクリーンモードで使う"
   - name: bug
     description: "バグを報告する、または会話を共有する。送信前にセッション履歴をどこまで含めるかを選び、同意画面で確認する。ファーストパーティ接続でAnthropicにサインインしている場合はAnthropicへ送信され、サードパーティプロバイダー利用時やAnthropicの認証情報がない場合は ~/.claude/feedback-bundles/ 配下のローカルアーカイブに書き出され、自分で転送する。VS Code 拡張では拡張機能側のフィードバックダイアログが開く（v2.1.229 以降）。Claude の応答中に実行した場合、ターン終了まで待たされずその場でダイアログが開く（v2.1.232 以降）。v2.1.328 以降は送信前に Yes / No を確認するため、Enter の連打で報告が送信されることはない。エイリアス: /share"
     argument-hint: "[report]"
   - name: cd
     description: "このセッションを新しい作業ディレクトリに移動する。会話のプロンプトキャッシュは保持され、システムプロンプトを再構築する代わりに新ディレクトリのCLAUDE.mdが追加される。セッションは移動先ディレクトリのプロジェクトストレージに移るため、--resume や --continue はそちらから見つけられる。v2.1.223以降は claude --resume <session-id> で他のどのディレクトリからでも移動後のセッションを見つけられる。未使用のディレクトリでは信頼するかを確認され、移動先は Cd の permission ルールで制限・無効化できる。パスを途中まで入力すると候補が表示され、Tab で確定できる。セッションを移動せず追加ディレクトリへのアクセスを付与するには /add-dir を使用"
     argument-hint: "<path>"
+  - name: changelog
+    description: "各バージョンのリリースノートをインタラクティブなピッカーで閲覧・検索する。全バージョンをまとめて表示することもできる。表示内容はトランスクリプトに出るだけで、Claude が読む会話には入らない。v2.1.345 以降が必要。エイリアス: /release-notes"
   - name: chrome
     description: Claude in Chromeの設定を行う
   - name: clear
@@ -64,16 +71,10 @@ commands:
     description: 現在のコンテキスト使用量をカラーグリッドで表示する。コンテキスト負荷の高いツール、メモリ膨張、容量警告の最適化提案も表示。会話がコンテキストウィンドウを超えた場合は、超過量と空き容量を確保するコマンドを警告として表示する。`all` を渡すと項目ごとの詳細をフルスクリーンで展開。MCP サーバーの instructions も独立した行として表示され、合計に算入される（v2.1.283 以降）。トークンカウント API が利用できない場合は、小型モデルへの追加リクエストではなくローカル推定にフォールバックする（v2.1.261 以降）
     argument-hint: "[all]"
   - name: copy
-    description: "最後のアシスタントレスポンスをクリップボードにコピーする。数値Nを渡すとN番目に新しいレスポンスをコピー（例: /copy 2）。コードブロックがある場合は個別ブロックまたは全体を選択するピッカーを表示。ピッカーで `w` を押すとクリップボードの代わりにファイルに書き込む（SSH経由で便利）"
+    description: "最後のアシスタントレスポンスをクリップボードにコピーする。数値Nを渡すとN番目に新しいレスポンスをコピー（例: /copy 2）。コードブロックや引用ブロックがある場合は個別ブロックまたは全体を選択するピッカーを表示。ピッカーで `w` を押すとクリップボードの代わりにファイルに書き込む（SSH経由で便利）"
     argument-hint: "[N]"
   - name: daemon
     description: バックグラウンドサービスと routines を管理する
-  - name: design-consent
-    description: Claude エージェントに Design プロジェクトへのアクセスを許可する
-  - name: design-login
-    description: "/design-sync 用のデザインシステムアクセスを claude.ai アカウントで認可する。/design-sync や /design consent にサインインを求められたら実行する。このサインインは claude.ai/design のスタンドアロン版 Claude Design サイト向けで、同サイトは 2026年12月14日までに閉鎖される"
-  - name: design-revoke
-    description: Claude エージェントの Design プロジェクトへのアクセスを取り消す
   - name: desktop
     description: "現在のCLIセッションをClaude Code Desktopアプリに引き継ぐ。macOS、x64 の Windows、または Linux デスクトップ（Linux は v2.1.335 以降）と Claude のサブスクリプションが必要。エイリアス: /app"
   - name: diff
@@ -140,6 +141,8 @@ commands:
   - name: model
     description: AIモデルを切り替え、新規セッションのデフォルトとして保存する。対応モデルでは左右矢印キーで推論レベルを調整可能。引数なしでピッカーを開き、`s`キーで現在のセッションのみ切り替え。すでに出力のある会話では、次の応答がキャッシュなしで全履歴を読み直すことになるため、ピッカーが確認を求める。確定後は現在の応答の完了を待たずに適用される。-p モードではピッカーの代わりにモデル引数を渡して利用でき、その場合は現在のセッションにのみ適用され、デフォルトとしては保存されない。Claude Codeが認識できるモデルについては、ピッカーに Bedrock・Vertex AI・LLMゲートウェイの生のIDではなくモデル名が表示される（v2.1.261 以降）。Anthropic APIでは Fable が常に一覧に表示され、組織の設定で無効化されている場合のみグレーアウトされる（v2.1.277 以降）
     argument-hint: "[model]"
+  - name: notifications
+    description: "ログインの期限切れが近い、MCP サーバーへのサインインが必要、といったこのセッションの通知を一覧表示する。段階的にロールアウト中のため、/ メニューに表示されるか確認すること。v2.1.348 以降が必要"
   - name: output-style
     description: "利用可能な output style を一覧表示、または指定したスタイルに切り替える。Remote Control 経由やクラウド・ヘッドレスセッションでも利用できる（v2.1.269 以降）"
     argument-hint: "[style]"
@@ -150,8 +153,8 @@ commands:
   - name: permissions
     description: "ツールパーミッションのallow・ask・denyルールを管理する。対話ダイアログを開き、スコープ別のルール確認、ルールの追加・削除、作業ディレクトリの管理、autoモードでの直近の拒否内容の確認ができる。Auto mode タブでは auto モードの分類ルールを確認・編集できる（v2.1.246 以降）。デスクトップアプリでは代わりに設定ファイルを編集する。Claude の応答中にも開くことができ、その場でダイアログが表示され、変更は同じターン内の次のツール呼び出しから適用される（v2.1.234 以降）。エイリアス: /allowed-tools"
   - name: plan
-    description: "プロンプトからプランモードに直接入る。説明を渡すとそのタスクですぐにプランモードを開始する（例: /plan 認証バグを修正）"
-    argument-hint: "[description]"
+    description: "作業に取りかかる前に、プランモードまたはサイドバーで Claude にプランを書かせる。説明を渡すとそのタスクですぐに開始する（例: /plan 認証バグを修正）。セッションのプランをサイドバーやエディタで開くには、ローカルのターミナルセッションで /plan open を実行する。/plan open がエディタを使う場合はプランモードも有効になる"
+    argument-hint: "[open|description]"
   - name: plugin
     description: "Claude Codeプラグインを管理する。引数なしでプラグインメニューを開くか、list・install・enable・disable などのサブコマンドを渡して直接操作する。install は --marketplace <source> を受け付け、プラグインをインストールする前にそのマーケットプレイスの追加を提案する（v2.1.275 以降）。Claude Code はインストール中にプラグインを有効化できる場合があり、有効化されたか /reload-plugins が必要かはインストール結果のサマリーに表示される"
     argument-hint: "[subcommand]"
@@ -163,22 +166,21 @@ commands:
   - name: privacy-settings
     description: プライバシー設定を表示・更新する。claude.ai 上の設定へのリンクを取得することもできる。Pro・Max・Ultraプランのサブスクライバーのみ利用可能
   - name: project
-    description: このセッションの使用量レポートに使う claude.ai プロジェクトを設定する
+    description: "このセッションの使用量レポートに使う claude.ai プロジェクトを設定する。v2.1.345 以降と feature flag の取得が必要。Enterprise プランで、組織のデータ・コンプライアンス設定に応じて利用できる"
+    argument-hint: "[id|address|clear] [--save]"
   - name: radio
     description: Claude FMのlo-fiラジオをブラウザで開く。ブラウザが使えない場合はストリームURLを表示する
   - name: rate-limit-options
     description: "claude.ai の使用制限でリクエストがブロックされたときの継続方法を表示する: 制限のリセットを待って自動で再開する、使用量クレジットを追加する、プランをアップグレードする。自分のターミナルで制限に達した場合は Claude Code が自動でこのメニューを開くこともある。claude.ai のサブスクリプションが必要。コマンドメニューには表示されないため、全文を入力する。制限のリセットを待って再開する項目は v2.1.234 以降が必要"
   - name: recap
     description: 現在のセッションの1行サマリーをオンデマンドで生成する。しばらく離席した後に自動表示されるセッションリキャップとは別に、任意のタイミングで実行できる
-  - name: release-notes
-    description: インタラクティブなバージョンピッカーで変更履歴を表示する。特定のバージョンを選んでリリースノートを見るか、全バージョンをまとめて表示できる。表示内容はトランスクリプトに出るだけで、Claude が読む会話には入らない
   - name: reload-plugins
     description: "アクティブなプラグインをすべてリロードし、保留中の変更を再起動なしで適用する。リロードされたコンポーネント数とロードエラーを報告。読み込まれるMCPツールが変化してプロンプトキャッシュが無効化される場合は警告してスキップし、--force を渡すと強制実行する。-p モード・Agent SDK・デスクトップアプリでも利用できるが、その場合はセッションに直接入力したときのみ実行され、プラグインの MCP サーバーの変更は適用されない（v2.1.260 以降）"
     argument-hint: "[--force]"
   - name: reload-skills
     description: 再起動せずにスキルとコマンドのディレクトリを再スキャンし、ディスク上の変更を反映する。利用可能なスキル数と追加・削除された数を報告する
   - name: remote-control
-    description: "このセッションをclaude.aiからのRemote Controlに利用可能にする。サインアウト状態で実行すると、Remote Controlにはclaude.aiのサブスクリプションが必要である旨とサインイン方法が表示される。エイリアス: /rc"
+    description: "このセッションをclaude.aiからのRemote Controlに利用可能にする。サインアウト状態で実行すると、Remote Controlにはclaude.aiのサブスクリプションが必要である旨とサインイン方法が表示される。メッセージを渡すと Remote Control を有効にしてそのメッセージを送信し（`/remote-control <message>`）、`/remote-control off` で無効にする（v2.1.347 以降）。エイリアス: /rc"
   - name: remote-env
     description: CLI から開始するクラウドセッションのデフォルトのクラウド環境を選択する
   - name: rename
@@ -191,7 +193,7 @@ commands:
     argument-hint: "[session]"
   - name: review
     description: "/code-review のエイリアスで、現在の差分、または渡した PR 番号・ブランチ・パス（例: /review 1234）をレビューする。effort レベルとフラグも /code-review と同じものが使える。レベルを指定しない場合は、前回入力した low〜max のレベルを再利用する。クラウド上の詳細レビューは /code-review ultra を使う"
-    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default] [pr#|branch|path]"
+    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n|all|default] [pr#|branch|path]"
   - name: rewind
     description: "会話やコードを以前のポイントに巻き戻す、または選択したメッセージから要約する。チェックポイント機能参照。エイリアス: /checkpoint, /undo"
   - name: sandbox
@@ -224,6 +226,9 @@ commands:
   - name: subtask
     description: "フォーク済みサブエージェントを起動する。会話全体を引き継いだバックグラウンドサブエージェントがタスクを実行し、その間も作業を続けられる。完了するとこの会話に結果が返る。会話を別のバックグラウンドセッションにコピーする場合は /fork を使う。agent view を無効にしている場合は利用できず、その環境では /fork がフォーク済みサブエージェントを起動する"
     argument-hint: "<task>"
+  - name: tags
+    description: "管理者が用意したタグから、このセッションの使用量レポートに付けるものを最大5つ選ぶ。/tags だけを実行すると一覧から選べる。tag=value の組を渡すか、clear で削除することもできる。Enterprise プランで、組織のデータ・コンプライアンス設定に応じて利用できる。v2.1.345 以降、claude.ai へのサインイン、feature flag の取得に加えて、「Chats and sessions」で Optional または Required に設定された定義済みの値を持つタグが必要。クラウドセッションでは利用できない"
+    argument-hint: "[tag=value ...|clear]"
   - name: tasks
     description: "現在のセッションのバックグラウンド処理を一覧・管理する。完了済みのサブエージェントも含まれる。各行にステータスアイコンが表示され、ページキー・マウスホイール・クリックで一覧を操作できる（v2.1.283 以降）。Claude Code が自身のために実行するバックグラウンド処理は「System tasks」の1行にまとめられ、Enter で中身を表示する（v2.1.285 以降）。このセッションのスケジュール済みタスク、/loop の wakeup、goal、この会話の fork も一覧に含まれ、x を押すと確認のうえ停止できる（v2.1.329 以降）。エイリアス: /bashes"
   - name: team-onboarding
@@ -257,8 +262,6 @@ commands:
     description: ローカルのgh CLI認証情報を使用して、クラウドセッション用にGitHubアカウントを接続する。GitHub未接続の場合は /schedule が自動的に接続を促す
   - name: workflows
     description: ワークフロー進捗ビューを開き、実行中および完了したワークフローの監視・一時停止・再開・保存を行う
-  - name: x-memory-held
-    description: "公開された Artifact ページに付与できるランタイム機能。静的 HTML だけでは実現できない動作（ライブデータや接続済みデータの読み込み、閲覧者が行った操作の保持、閲覧者間で共有される状態の維持、閲覧者の識別、Claude への質問、閲覧者が追加するファイルの保存、閲覧者への保存用ファイルの提供、カメラ・マイク・位置情報・画面・デバイスモーションの利用など）が対象。このユーザーの現在の機能一覧と型付きの呼び出し定義を返す。こうした動作が Artifact をより役立てる場合は、ページを書く前に必ず読み込む"
 skills:
   - name: artifact-capabilities
     description: "公開した Artifact が使えるランタイム機能のリファレンスを読み込む。コネクタの呼び出しやファイルダウンロードの提供などが対象で、自分のアカウントで使える機能もわかる。Artifacts が使える一部のセッションで提供される"
@@ -285,8 +288,8 @@ skills:
     description: "Claude in Chrome を通じて、ページのテスト、フォーム入力、コンソールログの読み取りなどのタスクを Claude にブラウザ上で実行させる。claude --chrome で起動した場合など、セッションで Chrome 連携が有効なとき、または Claude Code が拡張機能のインストールを提案できるときに利用可能"
     argument-hint: "[task]"
   - name: code-review
-    description: "現在の diff、または渡した PR 番号・ブランチ・パスを指定した effort レベルで、正しさのバグの観点からレビューする。モデルと effort レベルによってはクリーンアップの余地も指摘する。effort が低いほど高確度の少数の指摘に絞り、high〜max では網羅範囲を広げ、`ultra` はクラウド上で深いマルチエージェントレビューを実行する。effort レベル未指定時は前回入力したレベルを再利用し、一度も入力していない場合はセッションの effort レベルにフォールバックする。バックグラウンドサブエージェントとして実行されるため、レビュー処理で会話が埋まらない。`--fix` で修正を working tree に適用、`--comment` で GitHub の pull request にインラインコメントとして、または GitLab の merge request にノートとして投稿する（GitLab への投稿は v2.1.257 以降）。github.com の PR を対象に `ultra` を使う場合、`--post` を渡すと起動ダイアログで「完了したレビュー結果を PR に投稿する」が事前選択される（v2.1.227 以降）。`--max-findings <n>` または `all` で通常の上限より多く・少なく指摘を報告でき、この指定は `--max-findings default` を渡すまで再利用される（v2.1.288 以降）。ほとんどのモデルでは、各指摘に Important / Pre-existing / Nit のいずれかが付き、報告対象はバグと CLAUDE.md 違反のみでクリーンアップは /simplify に任せる（v2.1.328 以降）。対象を指定しない場合はブランチ全体をデフォルトブランチと比較してレビューする（v2.1.329 以降）。エイリアス: /review, /ship:review"
-    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default] [pr#|branch|path]"
+    description: "現在の diff、または渡した PR 番号・ブランチ・パスを指定した effort レベルで、正しさのバグの観点からレビューする。モデルと effort レベルによってはクリーンアップの余地も指摘する。effort が低いほど高確度の少数の指摘に絞り、high〜max では網羅範囲を広げ、`ultra` はクラウド上で深いマルチエージェントレビューを実行する。effort レベル未指定時は前回入力したレベルを再利用し、一度も入力していない場合はセッションの effort レベルにフォールバックする。バックグラウンドサブエージェントとして実行されるため、レビュー処理で会話が埋まらない。`--fix` で修正を working tree に適用、`--comment` で GitHub の pull request にインラインコメントとして、または GitLab の merge request にノートとして投稿する（GitLab への投稿は v2.1.257 以降）。github.com の PR を対象に `ultra` を使う場合、`--post` を渡すと起動ダイアログで「完了したレビュー結果を PR に投稿する」が事前選択される（v2.1.227 以降）。`--max-findings <n>` または `all` で通常の上限より多く・少なく指摘を報告でき、この指定は `--max-findings default` を渡すまで再利用される（v2.1.288 以降）。ほとんどのモデルでは、各指摘に Important / Pre-existing / Nit のいずれかが付き、報告対象はバグと CLAUDE.md 違反のみでクリーンアップは /simplify に任せる（v2.1.328 以降）。Opus 5.5 と Fable で effort が max 未満のときは見落とされたバグを探し、軽微な指摘は隠す。`--include-nits` または `--include-pre-existing` を渡すと表示される（v2.1.348 以降。`claude -p` と VS Code では v2.1.352 以降）。対象を指定しない場合はスタックの現在のブランチだけをレビューする（v2.1.347 以降）。それより前のバージョンではブランチ全体をデフォルトブランチと比較してレビューする（v2.1.329 以降）。エイリアス: /review, /ship:review"
+    argument-hint: "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n|all|default] [pr#|branch|path]"
   - name: code-walkthrough
     description: コードのインタラクティブなウォークスルー Artifact を生成する
   - name: commit
@@ -304,11 +307,14 @@ skills:
     description: "UIモックアップ・画面フロー・ランディングページ・ポスターを、1つのキャンバス上のアートボードとして下書きし、Claude Design の artifact として公開する（例: /design a settings screen for a mobile banking app）。アートボードはデスクトップのブラウザで編集でき、編集内容は自動で保存される。各アートボードは PNG・PDF にエクスポートできる。v2.1.265 以降、artifacts が利用できるセッション、Design テンプレートが使えるアカウントが必要で、組織がこのテンプレートを無効にしている場合 /design はデザインを下書きしない。Amazon Bedrock・Google Cloud's Agent Platform・Microsoft Foundry・Claude Platform on AWS では利用不可"
     argument-hint: "[brief]"
   - name: design-sync
-    description: "リポジトリのReactデザインシステムを Design System アーティファクトとして claude.ai に公開する。デザインシステム名を任意で指定可能。アーティファクトとして公開するには v2.1.329 以降で、design-sync の要件を満たすセッションが必要。満たさない場合は同期が停止するか、スタンドアロン版の claude.ai/design にアップロードされる。サードパーティプロバイダーおよび Claude apps gateway 経由では利用不可"
+    description: "リポジトリのReactデザインシステムを Design System アーティファクトとして claude.ai に公開する。デザインシステム名を任意で指定可能。アーティファクトとして公開するには v2.1.329 以降で、design-sync の要件を満たすセッションが必要。満たさない場合は同期が停止する。サードパーティプロバイダーおよび Claude apps gateway 経由では利用不可"
     argument-hint: "[hint]"
   - name: doctor
     description: "セットアップ全体を点検し、見つかった問題を診断して修正まで行う。インストール状態（重複や残存インストールを含む）・PATHの問題・解析できない設定ファイルを確認し、コンテキストコストに見合わない未使用のスキル・MCPサーバー・プラグインを洗い出し、遅いフックを検出し、リリースチャンネル上の新バージョンの有無も確認する。ローカルのCLAUDE.mdをコミット済みのものと突き合わせて重複を整理し、コードベースから読み取れる内容を削り、残った常時ロードのガイダンスをスキルや必要時にロードされるネストしたCLAUDE.mdへ移す。さらに auto モードをデフォルトにすることや、頻繁に拒否している読み取り専用コマンドの事前承認も提案する。変更前に必ず結果を提示して確認を求める。ターミナルから `claude doctor` を実行すると、セッションを開始せずに読み取り専用のインストール診断を表示する。`prompt-audit` を渡すと、CLAUDE.md・スキル・エージェント・コマンドに旧世代モデル向けのプロンプト記法が残っていないかを監査し、古いパス・古いコマンド・矛盾する指示ファイルをレポートの先頭に示す（v2.1.283 以降）。エイリアス: /checkup"
     argument-hint: "[prompt-audit [path]]"
+  - name: eval-builder
+    description: "過去のバグに対して `/code-review` をテストし、その結果をもとに `REVIEW.md` を調整する。Claude Approvals のカスタム分類器をテストすることもできる。Claude サブスクリプションでのサインイン、Claude Code v2.1.346 以降、機能フラグ取得が必要"
+    argument-hint: "[question]"
   - name: fewer-permission-prompts
     description: トランスクリプトから頻出するread-onlyのBashとMCPツール呼び出しをスキャンし、プロジェクトの `.claude/settings.json` に優先度付きのallowlistを追加してパーミッションプロンプトを削減する
   - name: loop
@@ -330,16 +336,16 @@ skills:
   - name: run-skill-generator
     description: "/run と /verify に対し、クリーンな環境からプロジェクトのアプリをビルド・起動・操作する方法を教え込む"
   - name: ship
-    description: "/ship が扱える範囲で作業をコミット・プッシュし、ブランチに GitHub の pull request が無ければ作成する。続いて変更をレビューし、その後はこのセッションで pull request を見守り、レビューでの指摘や失敗したチェックへの修正をプッシュする。`/ship stop` で見守りを終了する"
+    description: "/ship が扱える範囲で作業をコミット・プッシュし、ブランチに pull request（GitHub、GitLab、Bitbucket、Azure DevOps）が無ければ作成する。続いて変更をレビューし、その後はこのセッションで pull request を見守り、レビューでの指摘や失敗したチェックへの修正をプッシュする。`/ship stop` で見守りを終了する"
     argument-hint: "[level] [pr] [+bot]"
   - name: simplify
     description: "変更されたコードのクリーンアップ箇所をレビューし、修正を適用する。4つのレビューエージェントが並列で動き、既存ヘルパーの再利用・簡素化・効率化・抽象度の妥当性をカバーする。正しさのバグは探さない（バグ検出は /code-review を使用）。パスや PR 参照を渡すと対象を絞ってレビューできる"
     argument-hint: "[target]"
   - name: slides
-    description: "ブリーフの内容をもとに、新しいプレゼンテーションを Claude Slides のアーティファクトとして作成する（例: `/slides a quarterly review of the platform team`）。アーティファクトが使えるセッションで、Slides テンプレートが使えるアカウントでのみ表示される。Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry、Claude Platform on AWS では利用できない"
+    description: "ブリーフの内容をもとに、新しいプレゼンテーションを Claude Slides のアーティファクトとして作成する（例: `/slides a quarterly review of the platform team`）。v2.1.265 以降で、アーティファクトが使えるセッションであり、かつ Slides テンプレートが使えるアカウントの場合のみ表示される。Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry、Claude Platform on AWS では利用できない"
     argument-hint: "[brief]"
   - name: steward
-    description: "開いている GitHub の pull request をこのセッションで見守り、レビューでの指摘や失敗したチェックへの修正をプッシュする。/ship が最初に行うレビューは実行しない。`/steward stop` で見守りを終了する。エイリアス: /ship:steward"
+    description: "GitHub、GitLab、Bitbucket、Azure DevOps で開いている pull request をこのセッションで見守り、レビューでの指摘や失敗したチェックへの修正をプッシュする。/ship が最初に行うレビューは実行しない。`/steward stop` で見守りを終了する。エイリアス: /ship:steward"
     argument-hint: "[pr] [+bot]"
   - name: update-config
     description: "許可するコマンド、環境変数の設定、フックの追加などの設定変更を説明すると、Claude が該当する settings.json を編集する。テーマやモデルなどの項目は /config を使う"
@@ -349,17 +355,13 @@ skills:
   - name: whiteboard
     description: "指示内容から Claude Whiteboards の Artifact として新しいホワイトボードを作成する（例: `/whiteboard a service map of the checkout flow`）。Claude Code v2.1.323 以降、Artifacts が使えるセッション、Whiteboards テンプレートが使えるアカウントが必要。組織でテンプレートが無効になっているとコマンドが表示されないため、Owner に有効化を依頼する"
     argument-hint: "[brief]"
-  - name: whiteboard-mp
-    description: Claude も一緒に描き込むライブなホワイトボード Artifact 上で共同スケッチする
   - name: workflow-authoring
     description: "dynamic workflow スクリプトを書くためのリファレンスを読み込む。スクリプト API、resume の挙動、品質パターン、実例をカバーする。通常は Claude がスクリプト作成前に自動で読み込むが、保存済みスクリプトを手動で編集する前は自分で実行するとよい。dynamic workflows が有効な場合のみ利用可能で、v2.1.248 以降が必要"
-  - name: workshop
-    description: Artifact 上で提示される選択を通じてドキュメントを検討・作り込む
 agents:
   - name: Explore
     description: コードベースの検索と分析に最適化された高速なエージェント。Bash と MCP ツールを使え、Edit・Write・NotebookEdit は使えない
   - name: Plan
-    description: プランモード中にコンテキストを収集してからプランを提示するリサーチエージェント
+    description: プランモード中に Claude が実装方針を設計するために使えるプランニングエージェント。Bash と MCP ツールを含み、Edit・Write・NotebookEdit は除外
   - name: claude
     description: "サブエージェントが使える全ツールを持つ万能エージェント。より専門的なエージェントが当てはまらないタスクで使用。起動したバックグラウンドセッションのデフォルトエージェントでもあり、開始時のパーミッションモードはセッションの起動方法によって決まる"
   - name: claude-code-guide

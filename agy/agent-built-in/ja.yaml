@@ -28,31 +28,35 @@ commands:
     description: リリースノートと最新の変更履歴を表示
   - name: clear
     description: "会話履歴をクリアして新しいセッションを開始。エイリアス: /reset, /new"
-  - name: codesearch
-    description: "全画面の Code Search パネルを開き、セッションを離れずにワークスペース内のコードを検索する。結果はファイルごとにグループ化され前後の文脈付きで表示される。Enter で該当行のファイルビューア、Ctrl+G で外部エディタを開き、特定の行にコメントを付けて行単位のフィードバックをエージェントへ送れる。クエリは既定で正規表現かつ smart case で解釈され、-F（--literal）を付けるとリテラル一致になる。f:<glob>（file:、path: も可）でパスを絞り込み、先頭に - を付けると除外になる。エイリアス: /cs, /search"
-    argument-hint: "<query> [-F|--literal] [f:glob]"
   - name: compact
     description: "会話をその場で要約してコンテキストウィンドウを空ける。引数なしでは会話を要約してターンを終え、メッセージを付けると要約したうえでそのメッセージに回答する。実行中は Compacting conversation... と表示され Esc で中断でき、完了すると要約したステップ数とコンテキストの縮小量を表示する（1.3.5 以降）。添付した画像・PDF などのファイルは要約後も残り、エージェントが引き続き参照できる（1.4.6 以降）"
     argument-hint: "[message]"
   - name: config
-    description: "設定パネルを開き、各種環境設定やオプションを管理。Agent Mode では Auto モード（Linux / macOS は 1.3.5 以降、Windows 11 バージョン 24H2 以降の個人用 Google アカウントは 1.4.4 以降）を選べ、ファイル編集や安全なコマンドは確認なしで承認し、取り消せない操作の前には確認を求める。1.5.7 以降、モードを保存していないセッション（ヘッドレスの `-p` 実行を含む）は、Auto モードが使える環境では Auto で、それ以外では Default で始まる。以前の挙動に戻すには Agent Mode で Default を選ぶ（settings.json に \"agentMode\": \"\" が保存される）。Tool Permission が `strict` の場合は Auto や accept-edits モードより優先され、ファイル編集は引き続き承認を求める。Verbosity は high・medium・low から選べ（1.3.0 以降のデフォルトは medium。すべてのツール呼び出し・コマンド・思考を省略せず表示したい場合は high に戻す）、medium では関連するツール呼び出しや思考を `Explored N files` のような簡潔な要約にまとめつつ、コマンドと応答は表示したままにする。Queued Messages では、追加メッセージを現在のターン終了まで保留する（Queue、デフォルト）か、エージェントに割り込ませる（Send Immediately）かを選べ、settings.json の \"queuedMessages\": \"send-immediately\" でも設定できる。alt+m を押すとこの設定と逆の挙動でメッセージを送れる（1.4.0 以降）。選択中の設定項目で ←/→ を押すと、ドロップダウンを開かずに前後の値へ切り替えてすぐ保存できる（1.2.16 以降）。`--remote-agent` セッションではタブが `TUI` と `Remote Agent` になる（以前は `Local` と `Remote`。1.5.1 以降）。エイリアス: /settings"
+    description: "設定パネルを開き、各種環境設定やオプションを管理。Agent Mode では Auto モード（Linux / macOS は 1.3.5 以降、Windows 11 バージョン 24H2 以降の個人用 Google アカウントは 1.4.4 以降）を選べ、ファイル編集や安全なコマンドは確認なしで承認し、取り消せない操作の前には確認を求める。1.5.7 以降、モードを保存していないセッション（ヘッドレスの `-p` 実行を含む）は、Auto モードが使える環境では Auto で、それ以外では Default で始まる。以前の挙動に戻すには Agent Mode で request review（1.6.2 より前の表示名は default）を選ぶ（settings.json に \"agentMode\": \"\" が保存される）。Tool Permission が `strict` の場合は Auto や accept-edits モードより優先され、ファイル編集は引き続き承認を求める。Verbosity は high・medium・low から選べ（1.3.0 以降のデフォルトは medium。すべてのツール呼び出し・コマンド・思考を省略せず表示したい場合は high に戻す）、medium では関連するツール呼び出しや思考を `Explored N files` のような簡潔な要約にまとめつつ、コマンドと応答は表示したままにする。Queued Messages では、追加メッセージを現在のターン終了まで保留する（Queue、デフォルト）か、エージェントに割り込ませる（Send Immediately）かを選べ、settings.json の \"queuedMessages\": \"send-immediately\" でも設定できる。alt+m を押すとこの設定と逆の挙動でメッセージを送れる（1.4.0 以降）。選択中の設定項目で ←/→ を押すと、ドロップダウンを開かずに前後の値へ切り替えてすぐ保存できる（1.2.16 以降）。`--remote-agent` セッションではタブが `TUI` と `Remote Agent` になる（以前は `Local` と `Remote`。1.5.1 以降）。Terminal Title（デフォルトはオフ）を使うと、スクリプトを書かずにエージェントの状態・セッション名・プロジェクトをターミナルのタブタイトルに表示でき、Show Headless Sessions（デフォルトはオン）では、ヘッドレス実行を /resume と Agent View に表示するかを選べる（1.6.4 以降）。エイリアス: /settings"
   - name: context
     description: コンテキスト使用状況、トークン消費量、モデル制限の詳細を表示
   - name: copy
-    description: 最新のアシスタントの応答内容をクリップボードにコピー
+    description: "直近のエージェントの応答、n 番目に新しい応答、または最新の /btw の回答をクリップボードにコピー"
+    argument-hint: "[n|btw]"
+  - name: credentials
+    description: "リモートエージェントセッションでクラウドの認証情報とシークレットを管理する。引数なしで実行すると、マスク入力でシークレットを追加・ローテーションする。エイリアス: /creds"
+    argument-hint: "[list|delete <credential-id>]"
   - name: credits
     description: 残りの G1 クレジット残高と購入リンクを表示。GEMINI_API_KEY で接続している場合は、API キーが AI クレジットを使わないため利用できない（1.5.11 以降）
+  - name: detach
+    description: 共有ローカル CLI サーバーから切り離し、アクティブなセッションをバックグラウンドで実行したままにする（1.6.0 以降）
   - name: diff
-    description: "未コミットの変更差分およびターンごとの差分を表示。ファイル表示はシンタックスハイライト付きで、変更のない行は折りたたまれる。各 hunk ヘッダーに隠れている行数が表示され、Ctrl+O でカーソルに最も近い折りたたみを開閉し、f で変更箇所のみとファイル全体の表示を切り替える（1.3.5 以降）。Commit Tree と Per Turn ビューでも f と Ctrl+O が使え、Per Turn では 1 ターン内の同じファイルへの複数の編集を 1 つの差分にまとめて表示する（1.4.4 以降）。ファイル一覧とファイル表示では / で検索でき、入力に合わせて一致箇所がハイライトされ、Enter で最初の一致へ移動し、n/N で全ファイルをまたいで一致箇所を順に移動する（1.4.3 以降）。折りたたまれた行の中の一致は hidden として件数表示され、f で表示できる（1.4.5 以降）。変更された各行の中で実際に変わった単語が、どのカラースキームでもハイライトされる（1.4.6 以降）。Per Turn では [ と ] で前後のターンの最初のファイルへ移動し、端に達すると反対側へ折り返す（1.4.8 以降）"
+    description: "未コミットの変更差分およびターンごとの差分を表示。ファイル表示はシンタックスハイライト付きで、変更のない行は折りたたまれる。各 hunk ヘッダーに隠れている行数が表示され、Ctrl+O でカーソルに最も近い折りたたみを開閉し、f で変更箇所のみとファイル全体の表示を切り替える（1.3.5 以降）。Commit Tree と Per Turn ビューでも f と Ctrl+O が使え、Per Turn では 1 ターン内の同じファイルへの複数の編集を 1 つの差分にまとめて表示する（1.4.4 以降）。ファイル一覧とファイル表示では / で検索でき、入力に合わせて一致箇所がハイライトされ、Enter で最初の一致へ移動し、n/N で全ファイルをまたいで一致箇所を順に移動する（1.4.3 以降）。折りたたまれた行の中の一致は hidden として件数表示され、f で表示できる（1.4.5 以降）。変更された各行の中で実際に変わった単語が、どのカラースキームでもハイライトされる（1.4.6 以降）。Per Turn では [ と ] で前後のターンの最初のファイルへ移動し、端に達すると反対側へ折り返す（1.4.8 以降）。--remote-agent セッションでも使え、Git リポジトリの All Changes と Per Turn の差分を表示する（Commit Tree は非表示。1.6.3 以降）"
   - name: effort
-    description: "推論モデルの思考レベル（effort）を、モデルごとに対応するレベルを反映したゲージで設定する。ゲージは /model からも使える。使い方: /effort [low|medium|high]"
-    argument-hint: "[low|medium|high]"
+    description: "現在のモデルの思考レベル（effort）を、モデルごとに対応するレベル（low から max まで。モデルによって異なる）を反映したゲージで設定・確認する。ゲージは /model からも使える"
+    argument-hint: "[level]"
   - name: exit
     description: "Antigravity CLI を終了。エイリアス: /quit"
   - name: feedback
     description: "Antigravity チームにフィードバックやログ、不具合レポートを送信。エイリアス: /bug"
   - name: fork
-    description: "現在の会話を新しいスレッドまたはブランチにフォーク。エイリアス: /branch"
+    description: "現在の会話を新しい並行セッションに分岐する。別のプロジェクトに分岐することもできる。エイリアス: /branch"
+    argument-hint: "[project_id]"
   - name: help
     description: 利用可能なスラッシュコマンドやキーバインド、ヘルプ情報を表示
   - name: hooks
@@ -63,6 +67,8 @@ commands:
     description: Google アカウントまたはアクティブセッションからログアウト
   - name: mcp
     description: Model Context Protocol (MCP) サーバーの設定とツールを管理
+  - name: migrate-agent-settings
+    description: "Claude Code、Codex、Cursor、Gemini CLI の MCP サーバー、スキル、スラッシュコマンド、サブエージェント、指示ファイルを探索し、1 つの Antigravity プラグインに移行する"
   - name: model
     description: セッションで使用する基盤モデルを切り替え・設定する。別のモデルで1回だけプロンプトを実行し、終わったら元のモデルに戻すこともできる。effort を付けずに基本モデル名だけを指定すると、そのモデルの既定の思考レベルが使われる
     argument-hint: "[model]"
@@ -72,7 +78,7 @@ commands:
   - name: permissions
     description: ツールのパーミッションルール、承認設定、セキュリティポリシーを管理
   - name: plugin
-    description: "公式 Antigravity プラグインマーケットプレイスの対話型マネージャー。skills・MCP サーバー・サブエージェント・ルール・hooks をまとめたプラグインを閲覧・インストールでき、ローカルディレクトリからのインストールにも対応する。プラグインに必要な設定は有効化前にフォームで入力でき、インストール済みプラグインは /plugin install, uninstall, enable, disable, list で管理する。インストール済みプラグインには Configure MCP servers... の行があり、無効化・再有効化せずにいつでも MCP サーバーの変数を設定・変更できる。値が不足しているプラグインには ⚠ needs setup と表示され、保存すると有効なプラグインのサーバーが再起動する（1.4.6 以降）。Discover タブではマーケットプレイスのプラグインが Antigravity プラグインマーケットプレイスと同じセクションに分けて表示され、複数のセクションに属するプラグインはそれぞれに表示される（1.4.9 以降）。長いシェルフは先頭 6 件のあとに ⋯ N more — enter to show の行が表示され、Ctrl+E でカーソル位置のシェルフを展開・折りたたみ、[ と ] で前後のシェルフへ移動できる（1.4.11 以降）。パートナープラグインをインストールすると、MCP サーバーごとに Connect <plugin> 画面が表示されてサインインを求められ（Esc でスキップ）、未サインインのプラグインには Installed タブで ⚠ needs sign-in と Sign-in: の行が表示される（1.5.0 以降）。エイリアス: /plugins"
+    description: "公式 Antigravity プラグインマーケットプレイスの対話型マネージャー。skills・MCP サーバー・サブエージェント・ルール・hooks をまとめたプラグインを閲覧・インストールでき、ローカルディレクトリからのインストールにも対応する。プラグインに必要な設定は有効化前にフォームで入力でき、インストール済みプラグインは /plugin install, uninstall, enable, disable, list で管理する。インストール済みプラグインには Configure MCP servers... の行があり、無効化・再有効化せずにいつでも MCP サーバーの変数を設定・変更できる。値が不足しているプラグインには ⚠ needs setup と表示され、保存すると有効なプラグインのサーバーが再起動する（1.4.6 以降）。Discover タブではマーケットプレイスのプラグインが Antigravity プラグインマーケットプレイスと同じセクションに分けて表示され、複数のセクションに属するプラグインはそれぞれに表示される（1.4.9 以降）。長いシェルフは先頭 6 件のあとに ⋯ N more — enter to show の行が表示され、Ctrl+E でカーソル位置のシェルフを展開・折りたたみ、[ と ] で前後のシェルフへ移動できる（1.4.11 以降）。パートナープラグインをインストールすると、MCP サーバーごとに Connect <plugin> 画面が表示されてサインインを求められ（Esc でスキップ）、未サインインのプラグインには Installed タブで ⚠ needs sign-in と Sign-in: の行が表示される（1.5.0 以降）。プラグインのインストール前や、確認待ちのプラグインを有効化する前には、含まれる hooks とその実行コマンドを確認する画面が表示され、確認するまで無効のままのプラグインには needs review と表示される（1.6.2 以降）。この画面を確定できるのは y キーのみ（1.6.4 以降）。エイリアス: /plugins"
   - name: projects
     description: "プロジェクト一覧を表示し、現在のプロジェクトに印を付ける。ローカルセッションでは、名前とフォルダ（絶対パス・~・ワークスペース相対パス）を指定したプロジェクトの作成、プロジェクト名やフォルダの変更、プロジェクトの切り替えができ、切り替えるとそのフォルダがワークスペースに追加されて新しい会話が始まる（ローカルプロジェクトは 1.5.0 以降）"
   - name: remote-control
@@ -85,7 +91,7 @@ commands:
     description: "会話 ID を指定して過去の会話を再開、または会話一覧から選択。ID はステータスラインに表示される短縮 ID のように、1 件の会話だけに一致するプレフィックスでも指定できる。Ctrl+F でフラット表示とワークスペースディレクトリ別のグループ表示を切り替えられ、既定の表示は pickerGrouping 設定で指定できる。エイリアス: /switch, /conversation"
     argument-hint: "[conversation-id]"
   - name: rewind
-    description: "会話を前のターンまたはチェックポイントに巻き戻す。エイリアス: /undo"
+    description: "会話を前のターンまたはチェックポイントに巻き戻す。--remote-agent セッションでも使える（1.6.2 以降）。エイリアス: /undo"
   - name: run-workflow
     description: "複数のエージェントを統率する短い Python スクリプトをエージェントに書かせる（Dynamic Workflows）"
     argument-hint: "<task>"
@@ -99,6 +105,9 @@ commands:
     argument-hint: "<task>|board"
   - name: tasks
     description: バックグラウンドで実行中のサブエージェントやタスクを一覧表示・管理。1.3.1 以降は、エージェントがスケジュールしたタイマーや定期ジョブ、バックグラウンドで動作中のその他のツールも表示され、completed または failed として示される
+  - name: theme
+    description: "対話的なカラースキームピッカーを開く、名前を指定してスキームを切り替える、またはカスタムカラーテーマの import / new / delete を実行する（1.5.24 以降）"
+    argument-hint: "[scheme]"
   - name: thinking
     description: "モデルの思考過程の全文を、考えている最中からトランスクリプトにライブ表示し、思考が終わった後も Ctrl+O を押さずに展開したままにする。settings.json に \"showThinking\" として保存され、デフォルトはオフ（1.5.14 以降）。使い方: /thinking [on|off]"
     argument-hint: "[on|off]"
@@ -108,25 +117,31 @@ commands:
   - name: usage
     description: "モデルのクォータ（利用制限）と使用状況を確認。GEMINI_API_KEY で接続している場合は表示できるアカウントのクォータが無いため利用できず、キーの使用量は AI Studio で確認する（1.5.11 以降）。エイリアス: /quota"
   - name: voice
-    description: "マイク音声によるプロンプト入力（音声入力）のオン/オフを切り替え。GEMINI_API_KEY で接続している場合は利用できない（1.5.12 以降）。エイリアス: /record"
+    description: "エージェントと音声で会話する（/voice live。双方向の音声会話で、F6 でも開始できる）か、マイクでプロンプトを音声入力する（/voice dictate）。GEMINI_API_KEY で接続している場合は利用できない（1.5.12 以降）。エイリアス: /record（常に音声入力）"
+    argument-hint: "[live|dictate]"
 
 skills:
   - name: boost
     description: 高度な深い思考、戦略的計画、多角的な検証を有効化して複雑な課題を解決
+    argument-hint: "<task>"
   - name: browser
     description: ヘッドレスブラウザによるWebブラウジング、情報収集、Webアプリの自動操作を実行
+    argument-hint: "<task>"
   - name: goal
     description: 目標が完全に達成されるまで停止せずに自律的にタスクを完遂する長時間実行モードを開始
-    argument-hint: "<goal>"
+    argument-hint: "<objective>"
   - name: grill-me
     description: 実装開始前に設計上の論点や要件を深掘りし、対話形式で意思決定をすり合わせる
+    argument-hint: "[task]"
   - name: learn
     description: ユーザーからの指示や設定手順を学習し、今後のセッションで再利用できるように永続化
+    argument-hint: "[instruction]"
   - name: plan
     description: コード変更に着手する前に、ステップバイステップの実装計画を立案・合意
     argument-hint: "[task]"
   - name: schedule
     description: 定期的な cron ジョブまたはワンショットのタイマー通知をスケジュール
-    argument-hint: "[instruction]"
+    argument-hint: "<when> <task>"
   - name: teamwork-preview
     description: "複数の自律型サブエージェントが協調して大規模タスクを実行するチームワーク機能。エイリアス: /teamwork"
+    argument-hint: "<task>"
