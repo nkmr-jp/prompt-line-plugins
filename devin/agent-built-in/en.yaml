@@ -189,6 +189,6 @@ skills:
 
 agents:
   - name: subagent_explore
-    description: Read-only codebase exploration and research. Read-only codebase tools plus web search; cannot edit files or fetch arbitrary URLs. Runs on the default subagent model (SWE-1.6 by default)
+    description: Read-only codebase exploration and research. Read-only codebase tools plus web search; cannot edit files or fetch arbitrary URLs. Runs on the default subagent model (router-selected unless an admin pins one)
   - name: subagent_general
     description: General-purpose tasks including code changes. Full tool access in the foreground, pre-approved tools only in the background. Runs on the same model as the parent agent
