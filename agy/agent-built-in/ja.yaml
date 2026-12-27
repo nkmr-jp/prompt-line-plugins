@@ -70,8 +70,8 @@ commands:
   - name: migrate-agent-settings
     description: "Claude Code、Codex、Cursor、Gemini CLI の MCP サーバー、スキル、スラッシュコマンド、サブエージェント、指示ファイルを探索し、1 つの Antigravity プラグインに移行する"
   - name: model
-    description: セッションで使用する基盤モデルを切り替え・設定する。別のモデルで1回だけプロンプトを実行し、終わったら元のモデルに戻すこともできる。effort を付けずに基本モデル名だけを指定すると、そのモデルの既定の思考レベルが使われる
-    argument-hint: "[model]"
+    description: 優先して使う推論モデルを選択する（選択はセッションをまたいで保持される）。既定のモデルを変えずに、別のモデルで1回だけプロンプトを実行することもできる。effort を付けずに基本モデル名だけを指定すると、そのモデルの既定の思考レベルが使われる
+    argument-hint: "[model] [prompt]"
   - name: open
     description: "指定したファイルを設定されたエディタで開く。使い方: /open <file_path>"
     argument-hint: "<file_path>"
@@ -106,7 +106,7 @@ commands:
   - name: tasks
     description: バックグラウンドで実行中のサブエージェントやタスクを一覧表示・管理。1.3.1 以降は、エージェントがスケジュールしたタイマーや定期ジョブ、バックグラウンドで動作中のその他のツールも表示され、completed または failed として示される
   - name: theme
-    description: "対話的なカラースキームピッカーを開く、名前を指定してスキームを切り替える、またはカスタムカラーテーマの import / new / delete を実行する（1.5.24 以降）"
+    description: "対話的なカラースキームピッカーを開く、名前を指定してスキームを切り替える、またはカスタムカラーテーマの import / new / delete を実行する（1.6.0 以降）"
     argument-hint: "[scheme]"
   - name: thinking
     description: "モデルの思考過程の全文を、考えている最中からトランスクリプトにライブ表示し、思考が終わった後も Ctrl+O を押さずに展開したままにする。settings.json に \"showThinking\" として保存され、デフォルトはオフ（1.5.14 以降）。使い方: /thinking [on|off]"
@@ -114,6 +114,8 @@ commands:
   - name: title
     description: "ターミナルのタイトルを設定または表示切り替え。使い方: /title [on|off]"
     argument-hint: "[on|off]"
+  - name: upgrade
+    description: CLI 内からプランをアップグレードする。個人アカウント専用で、ビジネス・Google Cloud・API キー・未サインインのセッションでは表示されない（1.6.1 以降）
   - name: usage
     description: "モデルのクォータ（利用制限）と使用状況を確認。GEMINI_API_KEY で接続している場合は表示できるアカウントのクォータが無いため利用できず、キーの使用量は AI Studio で確認する（1.5.11 以降）。エイリアス: /quota"
   - name: voice
