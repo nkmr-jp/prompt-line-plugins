@@ -19,7 +19,7 @@ commands:
   - name: apps
     description: アプリ（コネクタ）を閲覧してプロンプトに挿入する
   - name: archive
-    description: 現在のセッションをアーカイブしてCodexを終了する
+    description: "現在のセッションをアーカイブする。トランスクリプトは残り、codex unarchive <SESSION> で復元できる。ローカルのバックグラウンドサーバーまたはリモートサーバーに接続中はコマンドセンターに戻り、それ以外は Codex を終了する"
   - name: cd
     description: "セッションの作業ディレクトリを変更し、そのディレクトリでチャットを続ける。パスを省略するとホームディレクトリを使う。キュー済みの入力やバックグラウンドターミナルが無い、アイドル状態のプライマリセッションでのみ実行できる"
     argument-hint: "[path]"
@@ -43,7 +43,7 @@ commands:
   - name: debug-config
     description: 設定レイヤーと要件の診断情報を表示する
   - name: delete
-    description: 現在のセッションを完全に削除してCodexを終了する
+    description: "現在のセッションのトランスクリプト、保存済みのサイドチャット、派生した子孫セッションを完全に削除する。ローカルのバックグラウンドサーバーまたはリモートサーバーに接続中はコマンドセンターに戻り、それ以外は Codex を終了する"
   - name: diff
     description: Git未追跡ファイルを含むGit diffを表示する
   - name: experimental
@@ -140,7 +140,7 @@ commands:
   - name: skills
     description: タスクに特化したスキルコンテキストを閲覧・適用する
   - name: status
-    description: チャットID・コンテキスト使用量・レート制限を表示する
+    description: "使用中のモデル、承認ポリシー、書き込み可能なルート、残りのコンテキスト容量など、セッションの設定とトークン使用量を表示する"
   - name: statusline
     description: "フッターのステータスライン項目（model・context・limits・git・tokens・session）を設定・並べ替え、config.toml に永続化する。項目を表示順に並べて渡すとこのセッションだけのフッターを設定でき（例: /statusline model project-name）、--clear でセッション中の全項目を非表示にする"
     argument-hint: "[items...|--clear]"
@@ -155,6 +155,8 @@ commands:
     argument-hint: "[items...|--clear]"
   - name: tui
     description: "次回起動時のターミナルモード（スクロールバックまたはフルスクリーン）を選ぶ。反映には Codex の再起動が必要。--no-alt-screen などの起動時オプションは引き続き優先される"
+  - name: ultrafast
+    description: 使用中のモデルとアカウントが対応している場合に、Ultrafast の速度に切り替える。もう一度実行すると Standard に戻る。選択は保存される
   - name: usage
     description: アカウントのトークン使用量を表示する、またはレート制限のリセットを使う
     argument-hint: "[daily|weekly|cumulative]"

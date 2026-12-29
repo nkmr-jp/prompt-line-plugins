@@ -19,7 +19,7 @@ commands:
   - name: apps
     description: Browse apps (connectors) and insert them into your prompt
   - name: archive
-    description: Archive the current session and exit Codex
+    description: "Archive the current session, keeping its transcript (restore it with codex unarchive <SESSION>). Returns to the command center when connected to a local background or remote server; otherwise Codex exits"
   - name: cd
     description: "Change the session's working directory and continue the chat there; without a path, uses your home directory. Requires an idle primary session with no queued input or background terminals"
     argument-hint: "[path]"
@@ -43,7 +43,7 @@ commands:
   - name: debug-config
     description: Print config layer and requirements diagnostics
   - name: delete
-    description: Permanently delete the current session and exit Codex
+    description: "Permanently delete the current session's transcript, its saved side chats, and spawned descendant sessions. Returns to the command center when connected to a local background or remote server; otherwise Codex exits"
   - name: diff
     description: Show the Git diff, including files Git isn't tracking yet
   - name: experimental
@@ -140,7 +140,7 @@ commands:
   - name: skills
     description: Browse and apply task-specific skill context
   - name: status
-    description: Show the chat ID, context usage, and rate limits
+    description: "Display session configuration and token usage, including the active model, approval policy, writable roots, and remaining context capacity"
   - name: statusline
     description: Configure and reorder footer status-line items (model, context, limits, git, tokens, session), persisted in config.toml. List items in display order to set the footer for this session only (for example, /statusline model project-name), or use --clear to hide all items for the session
     argument-hint: "[items...|--clear]"
@@ -155,6 +155,8 @@ commands:
     argument-hint: "[items...|--clear]"
   - name: tui
     description: "Choose the terminal mode (scrollback or fullscreen) for the next launch; restart Codex to apply it. Launch overrides such as --no-alt-screen still apply"
+  - name: ultrafast
+    description: Switch to Ultrafast speed when the current model and account support it. Run it again to return to Standard. The selection is saved
   - name: usage
     description: View account token usage, or use a rate-limit reset
     argument-hint: "[daily|weekly|cumulative]"
